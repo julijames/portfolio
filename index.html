@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juli James | Learning Experience Designer & Developer</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Your Brand Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS with YOUR Brand Colors -->
+    <style>
+        /* Your Brand Colors */
+        :root {
+            --night-dive: #063450;
+            --water-welt: #3E93AE;
+            --orange-yellow: #FCBA13;
+            --angry-flamingo: #F04D4E;
+            --equanimity: #84A8B9;
+            --corbeau: #09161E;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--corbeau);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .lora {
+            font-family: 'Lora', serif;
+        }
+        
+        /* Navigation styling */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 8px rgba(6, 52, 80, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--night-dive) !important;
+        }
+        
+        .nav-link {
+            color: var(--corbeau) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--water-welt) !important;
+        }
+        
+        /* Hero section with your brand colors */
+        .hero {
+            min-height: 100vh;
+            background: var(--night-dive);
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 100px 0 80px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .hero .tagline {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            font-family: 'Lora', serif;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons .btn {
+            margin: 10px;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .btn-orange {
+            background-color: var(--orange-yellow);
+            color: var(--night-dive);
+            border: none;
+        }
+        
+        .btn-orange:hover {
+            background-color: var(--angry-flamingo);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline-light-custom {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background-color: white;
+            color: var(--night-dive);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .profile-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--orange-yellow) 0%, var(--angry-flamingo) 100%);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 700;
+            border: 5px solid white;
+            color: white;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Section styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--night-dive);
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+            
+            .profile-placeholder {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Juli James</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#games">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <div class="profile-placeholder">
+                JJ
+            </div>
+            <h1>Juli James</h1>
+            <p class="tagline">Where Instructional Design Meets Software Development</p>
+            <p class="subtitle">Game-based learning • Healthcare education • Entrepreneurship</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-orange">View My Work</a>
+                <a href="#contact" class="btn btn-outline-light-custom">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+            
+            <div class="row">
+                <!-- Left Column - Bio -->
+                <div class="col-lg-8 mb-4">
+                    <div class="about-intro">
+                        <p class="lead" style="font-family: 'Lora', serif; font-size: 1.3rem; color: var(--night-dive); margin-bottom: 30px;">
+                            Instructional designer. Game developer. Educator. Entrepreneur.
+                        </p>
+                        
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+                            For over 15 years, I've been building learning experiences that push boundaries - from interactive health literacy games to entrepreneur incubator programs to game design courses at UNT. I don't just design learning - I build the tools to deliver it.
+                        </p>
+                        
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+                            I bring together instructional design frameworks (ADDIE, UDL, backward design) with technical development skills (HTML, CSS, JavaScript, Canvas LMS) to create accessible, engaging learning experiences across healthcare, higher education, and entrepreneurship.
+                        </p>
+                        
+                        <p style="font-size: 1.1rem; line-height: 1.8;">
+                            Currently supporting medical education at UNT Health Science Center while expanding my technical toolkit through a software engineering bootcamp and MicroMasters program. Always learning, always building.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Highlights -->
+                <div class="col-lg-4">
+                    <div class="about-highlights" style="background-color: #f8f9fa; padding: 30px; border-radius: 10px; border-left: 5px solid var(--water-welt);">
+                        <h5 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 20px; font-size: 1.3rem;">Quick Facts</h5>
+                        
+                        <div class="highlight-item" style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: var(--water-welt); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Current Role</div>
+                            <div style="color: var(--corbeau); margin-top: 5px;">Instructional Designer<br>UNT Health Science Center</div>
+                        </div>
+                        
+                        <div class="highlight-item" style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: var(--water-welt); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Education</div>
+                            <div style="color: var(--corbeau); margin-top: 5px;">M.A. Communication Studies (ASU)<br>B.A. Journalism (ASU)</div>
+                        </div>
+                        
+                        <div class="highlight-item" style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: var(--water-welt); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Currently Pursuing</div>
+                            <div style="color: var(--corbeau); margin-top: 5px;">Software Engineering Bootcamp</div>
+                        </div>
+                        
+                        <div class="highlight-item" style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: var(--water-welt); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Experience</div>
+                            <div style="color: var(--corbeau); margin-top: 5px; font-size: 1.5rem; font-family: 'Oswald', sans-serif; color: var(--night-dive);">15+ Years</div>
+                        </div>
+                        
+                        <div class="highlight-item" style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: var(--water-welt); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Publications</div>
+                            <div style="color: var(--corbeau); margin-top: 5px; font-size: 1.5rem; font-family: 'Oswald', sans-serif; color: var(--night-dive);">5+ Peer-Reviewed</div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div style="font-weight: 600; color: var(--water-welt); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Games Created</div>
+                            <div style="color: var(--corbeau); margin-top: 5px; font-size: 1.5rem; font-family: 'Oswald', sans-serif; color: var(--night-dive);">10+ Learning Games</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+<section id="skills" style="background-color: #f8f9fa;">
+    <div class="container">
+        <h2 class="section-title text-center">Skills & Expertise</h2>
+        <p class="text-center" style="font-size: 1.2rem; color: var(--corbeau); margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Bridging the gap between pedagogical excellence and technical implementation
+        </p>
+        
+        <div class="row g-4">
+            <!-- Instructional Design Column -->
+            <div class="col-md-4">
+                <div class="skill-card" style="background: white; padding: 30px; border-radius: 10px; height: 100%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-top: 5px solid var(--water-welt);">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; background-color: var(--water-welt); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                            <span style="font-size: 1.8rem;">🎓</span>
+                        </div>
+                        <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.5rem;">Instructional Design</h4>
+                    </div>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> ADDIE, SAM, Agile
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> Universal Design for Learning
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> Backward Design
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> Bloom's Taxonomy
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> Assessment Design
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> Curriculum Development
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--water-welt);">•</strong> Rapid Prototyping
+                        </li>
+                        <li style="padding: 8px 0;">
+                            <strong style="color: var(--water-welt);">•</strong> QM & Accessibility Standards
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Technology Column -->
+            <div class="col-md-4">
+                <div class="skill-card" style="background: white; padding: 30px; border-radius: 10px; height: 100%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-top: 5px solid var(--orange-yellow);">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; background-color: var(--orange-yellow); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                            <span style="font-size: 1.8rem;">💻</span>
+                        </div>
+                        <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.5rem;">Technology</h4>
+                    </div>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> HTML, CSS, JavaScript
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> Canvas LMS Administration
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> Adobe Creative Suite
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> Camtasia, Captivate, Descript
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> WordPress Development
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> Game Design & Development
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--orange-yellow);">•</strong> Project Management Tools
+                        </li>
+                        <li style="padding: 8px 0;">
+                            <strong style="color: var(--orange-yellow);">•</strong> Video Production & Editing
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Domains Column -->
+            <div class="col-md-4">
+                <div class="skill-card" style="background: white; padding: 30px; border-radius: 10px; height: 100%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-top: 5px solid var(--angry-flamingo);">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; background-color: var(--angry-flamingo); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                            <span style="font-size: 1.8rem;">🎯</span>
+                        </div>
+                        <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.5rem;">Domains</h4>
+                    </div>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Healthcare Education
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Medical Training & CE
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Higher Education
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Entrepreneurship Education
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Game-Based Learning
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Adult Learning
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Online Course Development
+                        </li>
+                        <li style="padding: 8px 0;">
+                            <strong style="color: var(--angry-flamingo);">•</strong> Journalism & Media
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
