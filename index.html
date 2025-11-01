@@ -183,6 +183,49 @@
                 font-size: 3rem;
             }
         }
+        /* Game card hover effect */
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--water-welt);
+        }
+
+        /* Timeline responsive adjustments */
+        @media (max-width: 768px) {
+        .timeline div[style*="position: absolute"] {
+            left: 20px !important;
+            transform: none !important;
+        }
+        
+        .timeline-item .col-md-5,
+        .timeline-item .col-md-2 {
+            text-align: left !important;
+            padding-left: 70px !important;
+            padding-right: 15px !important;
+            }
+        
+        .timeline-item .col-md-2 {
+            position: absolute;
+            left: 0;
+        }
+    }
+
+    /* Footer link hover */
+    footer a:hover {
+        opacity: 1 !important;
+    }
+
+    /* Contact form button hover */
+    #contact button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Social icon hover */
+    footer a[style*="border-radius: 50%"]:hover {
+        transform: scale(1.1);
+        background-color: var(--orange-yellow) !important;
+    } 
     </style>
 </head>
 <body>
@@ -203,17 +246,19 @@
                         <a class="nav-link" href="#skills">Skills</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#projects">Projects</a>
+                        <a class="nav-link" href="#games">Games</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#games">Games</a>
+                        <a class="nav-link" href="#projects">Projects</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#experience">Experience</a>
                     </li>
+                    <!--Contact Section - adding back later
                     <li class="nav-item">
                         <a class="nav-link" href="#contact">Contact</a>
                     </li>
+                    -->
                 </ul>
             </div>
         </div>
@@ -427,6 +472,526 @@
         </div>
     </div>
 </section>
+
+<!-- Games & Tools Section -->
+<section id="games" style="background-color: white;">
+    <div class="container">
+        <h2 class="section-title text-center">Learning Games & Interactive Tools</h2>
+        <p class="text-center" style="font-size: 1.2rem; color: var(--corbeau); margin-bottom: 50px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            10+ years creating game-based learning experiences that engage learners and drive outcomes across healthcare, education, and social impact.
+        </p>
+        
+        <div class="row g-4">
+            <!-- Game Card 1: Story Builder -->
+            <div class="col-md-4">
+                <div class="game-card" style="background: white; border: 2px solid #eee; border-radius: 10px; padding: 30px; height: 100%; transition: all 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--water-welt), var(--orange-yellow));"></div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--water-welt); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">2015</span>
+                        <span style="display: inline-block; background-color: var(--orange-yellow); color: var(--night-dive); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-left: 5px;">🏆 Grant Winner</span>
+                    </div>
+                    
+                    <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.5rem;">Story Builder Game Design System</h4>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.6; margin-bottom: 15px;">
+                        Interactive platform enabling educators to create narrative games without coding. Won Knight Foundation Prototype Fund grant for innovation in digital storytelling.
+                    </p>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Skills:</small>
+                        <div style="margin-top: 8px;">
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Game Design</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Web Development</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">UX Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Card 2: Health Care America -->
+            <div class="col-md-4">
+                <div class="game-card" style="background: white; border: 2px solid #eee; border-radius: 10px; padding: 30px; height: 100%; transition: all 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--angry-flamingo), var(--orange-yellow));"></div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--angry-flamingo); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">2016</span>
+                        <span style="display: inline-block; background-color: var(--water-welt); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-left: 5px;">📄 Published</span>
+                    </div>
+                    
+                    <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.5rem;">Health Care America</h4>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.6; margin-bottom: 15px;">
+                        Learning game designed to improve health insurance literacy among young adults. Published peer-reviewed study showed significant improvements in participants' understanding.
+                    </p>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Skills:</small>
+                        <div style="margin-top: 8px;">
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Healthcare Ed</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Game Design</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Card 3: Hoaxes & Havoc -->
+            <div class="col-md-4">
+                <div class="game-card" style="background: white; border: 2px solid #eee; border-radius: 10px; padding: 30px; height: 100%; transition: all 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--night-dive), var(--water-welt));"></div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--night-dive); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">2019</span>
+                    </div>
+                    
+                    <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.5rem;">Hoaxes & Havoc</h4>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.6; margin-bottom: 15px;">
+                        News literacy game helping students identify misinformation and understand media manipulation tactics. Designed and developed for journalism education.
+                    </p>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Skills:</small>
+                        <div style="margin-top: 8px;">
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Media Literacy</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Game Design</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Card 4: Can You Make it in the VA? -->
+            <div class="col-md-4">
+                <div class="game-card" style="background: white; border: 2px solid #eee; border-radius: 10px; padding: 30px; height: 100%; transition: all 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--angry-flamingo), var(--water-welt));"></div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--angry-flamingo); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">2013</span>
+                    </div>
+                    
+                    <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.5rem;">Can You Make it in the VA?</h4>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.6; margin-bottom: 15px;">
+                        Interactive experience helping veterans navigate the VA healthcare system. Produced to improve understanding of veteran services and benefits access.
+                    </p>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Skills:</small>
+                        <div style="margin-top: 8px;">
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Healthcare Ed</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Game Design</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Production</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Card 5: DOPESTRONG -->
+            <div class="col-md-4">
+                <div class="game-card" style="background: white; border: 2px solid #eee; border-radius: 10px; padding: 30px; height: 100%; transition: all 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--orange-yellow), var(--angry-flamingo));"></div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--orange-yellow); color: var(--night-dive); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">2013</span>
+                    </div>
+                    
+                    <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.5rem;">DOPESTRONG</h4>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.6; margin-bottom: 15px;">
+                        Educational game addressing substance abuse prevention through interactive storytelling and decision-making scenarios.
+                    </p>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Skills:</small>
+                        <div style="margin-top: 8px;">
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Health Ed</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Game Design</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Card 6: Gambling with Guns -->
+            <div class="col-md-4">
+                <div class="game-card" style="background: white; border: 2px solid #eee; border-radius: 10px; padding: 30px; height: 100%; transition: all 0.3s; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--water-welt), var(--angry-flamingo));"></div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--water-welt); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">2013</span>
+                    </div>
+                    
+                    <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.5rem;">Gambling with Guns</h4>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.6; margin-bottom: 15px;">
+                        News game exploring gun policy and public safety through data visualization and interactive decision-making.
+                    </p>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Skills:</small>
+                        <div style="margin-top: 8px;">
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Journalism</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Data Viz</span>
+                            <span style="display: inline-block; background-color: #f0f0f0; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; margin: 3px;">Game Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- View More Games Button -->
+        <div class="text-center" style="margin-top: 40px;">
+            <p style="color: var(--corbeau); font-size: 1.1rem; margin-bottom: 20px;">
+                + 4 more learning games including <em>#MeToo</em>, <em>MacGyvering Advocacy</em>, and <em>Rigged or Rigorous?</em>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" style="background-color: #f8f9fa;">
+    <div class="container">
+        <h2 class="section-title text-center">Instructional Design Projects</h2>
+        <p class="text-center" style="font-size: 1.2rem; color: var(--corbeau); margin-bottom: 50px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Creating accessible, outcome-driven learning experiences across healthcare, higher education, and entrepreneurship
+        </p>
+        
+        <div class="row g-4">
+            <!-- Project Card 1: UNT HSC -->
+            <div class="col-md-6">
+                <div class="project-card" style="background: white; border-radius: 10px; padding: 35px; height: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; border-left: 6px solid var(--water-welt);">
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--water-welt); color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">Current</span>
+                        <span style="display: inline-block; background-color: #e8f4f8; color: var(--night-dive); padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-left: 8px;">Healthcare</span>
+                    </div>
+                    
+                    <h3 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.8rem;">UNT HSC Medical Education Courses</h3>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.7; font-size: 1.05rem; margin-bottom: 20px;">
+                        Designing and building online courses for HSC microcredentials and academic education programs. Collaborating with clinical faculty to implement backward design and integrate adult learning principles.
+                    </p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h5 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.1rem; margin-bottom: 12px;">Key Achievements</h5>
+                        <ul style="margin-bottom: 0; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Aligned courses with QM and CE standards</li>
+                            <li style="margin-bottom: 8px;">Implemented accessibility best practices (WCAG)</li>
+                            <li style="margin-bottom: 8px;">Developed asynchronous and synchronous components</li>
+                            <li>Led project timelines for high-quality course delivery</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <small style="color: var(--water-welt); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Tools & Skills:</small>
+                        <div style="margin-top: 10px;">
+                            <span style="display: inline-block; background-color: #e8f4f8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Canvas LMS</span>
+                            <span style="display: inline-block; background-color: #e8f4f8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Backward Design</span>
+                            <span style="display: inline-block; background-color: #e8f4f8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">QM Standards</span>
+                            <span style="display: inline-block; background-color: #e8f4f8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Accessibility</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Card 2: AccelerateHER -->
+            <div class="col-md-6">
+                <div class="project-card" style="background: white; border-radius: 10px; padding: 35px; height: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; border-left: 6px solid var(--orange-yellow);">
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--orange-yellow); color: var(--night-dive); padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">2022-2025</span>
+                        <span style="display: inline-block; background-color: #fff5e6; color: var(--night-dive); padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-left: 8px;">Entrepreneurship</span>
+                    </div>
+                    
+                    <h3 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.8rem;">AccelerateHER Business Incubator</h3>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.7; font-size: 1.05rem; margin-bottom: 20px;">
+                        Designed and managed comprehensive incubator curriculum for women entrepreneurs. Created mentorship framework and networking opportunities to support business growth.
+                    </p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h5 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.1rem; margin-bottom: 12px;">Key Achievements</h5>
+                        <ul style="margin-bottom: 0; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Increased program enrollment and satisfaction</li>
+                            <li style="margin-bottom: 8px;">Iteratively improved curriculum based on feedback</li>
+                            <li style="margin-bottom: 8px;">Established as key community resource</li>
+                            <li>Integrated best practices in program delivery</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <small style="color: var(--orange-yellow); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Tools & Skills:</small>
+                        <div style="margin-top: 10px;">
+                            <span style="display: inline-block; background-color: #fff5e6; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Curriculum Design</span>
+                            <span style="display: inline-block; background-color: #fff5e6; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Mentorship</span>
+                            <span style="display: inline-block; background-color: #fff5e6; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Program Management</span>
+                            <span style="display: inline-block; background-color: #fff5e6; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Coaching</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Card 3: Media Entrepreneurship Certificate -->
+            <div class="col-md-6">
+                <div class="project-card" style="background: white; border-radius: 10px; padding: 35px; height: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; border-left: 6px solid var(--angry-flamingo);">
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--angry-flamingo); color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">2015-2022</span>
+                        <span style="display: inline-block; background-color: #ffe8e8; color: var(--night-dive); padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-left: 8px;">Higher Ed</span>
+                    </div>
+                    
+                    <h3 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.8rem;">Media Entrepreneurship Certificate Program</h3>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.7; font-size: 1.05rem; margin-bottom: 20px;">
+                        Spearheaded creation of innovative certificate program at UNT Mayborn School of Journalism. Developed curriculum, objectives, and assessment methods integrating cross-disciplinary approaches.
+                    </p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h5 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.1rem; margin-bottom: 12px;">Key Achievements</h5>
+                        <ul style="margin-bottom: 0; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Created first-of-its-kind certificate program</li>
+                            <li style="margin-bottom: 8px;">Taught web design, applied design, and game design courses</li>
+                            <li style="margin-bottom: 8px;">Brought first Journalism School Hackathon to UNT</li>
+                            <li>Partnered with industry professionals for relevance</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <small style="color: var(--angry-flamingo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Tools & Skills:</small>
+                        <div style="margin-top: 10px;">
+                            <span style="display: inline-block; background-color: #ffe8e8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Program Development</span>
+                            <span style="display: inline-block; background-color: #ffe8e8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Curriculum Design</span>
+                            <span style="display: inline-block; background-color: #ffe8e8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Assessment</span>
+                            <span style="display: inline-block; background-color: #ffe8e8; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Innovation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Card 4: EQALL Curriculum -->
+            <div class="col-md-6">
+                <div class="project-card" style="background: white; border-radius: 10px; padding: 35px; height: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; border-left: 6px solid var(--equanimity);">
+                    <div style="margin-bottom: 15px;">
+                        <span style="display: inline-block; background-color: var(--equanimity); color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">2024-Present</span>
+                        <span style="display: inline-block; background-color: #e8f0f3; color: var(--night-dive); padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-left: 8px;">Entrepreneurship</span>
+                    </div>
+                    
+                    <h3 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 15px; font-size: 1.8rem;">EQALL Entrepreneur Education</h3>
+                    
+                    <p style="color: var(--corbeau); line-height: 1.7; font-size: 1.05rem; margin-bottom: 20px;">
+                        Leading curriculum design for entrepreneur education programs focused on early-stage founders, including underserved and non-traditional learners. Creating self-paced online experiences with Canvas.
+                    </p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h5 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); font-size: 1.1rem; margin-bottom: 12px;">Key Achievements</h5>
+                        <ul style="margin-bottom: 0; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Designed self-paced learning experiences</li>
+                            <li style="margin-bottom: 8px;">Emphasized applied learning and digital fluency</li>
+                            <li style="margin-bottom: 8px;">Developed AI-powered learning supports</li>
+                            <li>Aligned outcomes with learner needs</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <small style="color: var(--equanimity); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Tools & Skills:</small>
+                        <div style="margin-top: 10px;">
+                            <span style="display: inline-block; background-color: #e8f0f3; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Canvas LMS</span>
+                            <span style="display: inline-block; background-color: #e8f0f3; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Self-Paced Design</span>
+                            <span style="display: inline-block; background-color: #e8f0f3; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">AI Integration</span>
+                            <span style="display: inline-block; background-color: #e8f0f3; color: var(--night-dive); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; margin: 4px;">Templates & Tools</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" style="background-color: white;">
+    <div class="container">
+        <h2 class="section-title text-center">Experience</h2>
+        <p class="text-center" style="font-size: 1.2rem; color: var(--corbeau); margin-bottom: 50px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            15+ years building learning experiences across healthcare, higher education, and entrepreneurship
+        </p>
+        
+        <div class="timeline" style="position: relative; max-width: 900px; margin: 0 auto;">
+            <!-- Vertical line -->
+            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--water-welt), var(--orange-yellow), var(--angry-flamingo)); transform: translateX(-50%);"></div>
+            
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item" style="position: relative; margin-bottom: 50px;">
+                <div class="row align-items-center">
+                    <div class="col-md-5 text-end" style="padding-right: 30px;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 5px solid var(--water-welt);">
+                            <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 10px; font-size: 1.4rem;">Instructional Designer</h4>
+                            <p style="color: var(--water-welt); font-weight: 600; margin-bottom: 8px;">UNT Health Science Center</p>
+                            <p style="color: var(--corbeau); font-size: 0.95rem; margin-bottom: 10px;">Designing online courses for medical education programs, implementing QM and CE standards.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <div style="width: 60px; height: 60px; background: var(--water-welt); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 10; border: 5px solid white; box-shadow: 0 0 0 3px var(--water-welt);">
+                            <span style="color: white; font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 0.9rem;">2024</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="padding-left: 30px;">
+                        <p style="color: var(--corbeau); font-weight: 600; font-size: 1.1rem;">Present</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item" style="position: relative; margin-bottom: 50px;">
+                <div class="row align-items-center">
+                    <div class="col-md-5 text-end" style="padding-right: 30px;">
+                        <p style="color: var(--corbeau); font-weight: 600; font-size: 1.1rem;">2024 - Present</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <div style="width: 60px; height: 60px; background: var(--orange-yellow); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 10; border: 5px solid white; box-shadow: 0 0 0 3px var(--orange-yellow);">
+                            <span style="color: var(--night-dive); font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 0.9rem;">2024</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="padding-left: 30px;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-right: 5px solid var(--orange-yellow);">
+                            <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 10px; font-size: 1.4rem;">Curriculum Developer</h4>
+                            <p style="color: var(--orange-yellow); font-weight: 600; margin-bottom: 8px;">EQALL Business Solutions</p>
+                            <p style="color: var(--corbeau); font-size: 0.95rem; margin-bottom: 10px;">Leading curriculum design for entrepreneur education programs focused on early-stage founders.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item" style="position: relative; margin-bottom: 50px;">
+                <div class="row align-items-center">
+                    <div class="col-md-5 text-end" style="padding-right: 30px;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 5px solid var(--angry-flamingo);">
+                            <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 10px; font-size: 1.4rem;">Associate Director, Entrepreneur Education</h4>
+                            <p style="color: var(--angry-flamingo); font-weight: 600; margin-bottom: 8px;">Stoke Coworking</p>
+                            <p style="color: var(--corbeau); font-size: 0.95rem; margin-bottom: 10px;">Managed AccelerateHER incubator, designed Denton Pitch Competition curriculum, created entrepreneur programs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <div style="width: 60px; height: 60px; background: var(--angry-flamingo); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 10; border: 5px solid white; box-shadow: 0 0 0 3px var(--angry-flamingo);">
+                            <span style="color: white; font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 0.9rem;">2022</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="padding-left: 30px;">
+                        <p style="color: var(--corbeau); font-weight: 600; font-size: 1.1rem;">2022 - 2025</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 4 -->
+            <div class="timeline-item" style="position: relative; margin-bottom: 50px;">
+                <div class="row align-items-center">
+                    <div class="col-md-5 text-end" style="padding-right: 30px;">
+                        <p style="color: var(--corbeau); font-weight: 600; font-size: 1.1rem;">2015 - 2022</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <div style="width: 60px; height: 60px; background: var(--equanimity); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 10; border: 5px solid white; box-shadow: 0 0 0 3px var(--equanimity);">
+                            <span style="color: white; font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 0.9rem;">2015</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="padding-left: 30px;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-right: 5px solid var(--equanimity);">
+                            <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 10px; font-size: 1.4rem;">Senior Lecturer</h4>
+                            <p style="color: var(--equanimity); font-weight: 600; margin-bottom: 8px;">UNT Mayborn School of Journalism</p>
+                            <p style="color: var(--corbeau); font-size: 0.95rem; margin-bottom: 10px;">Created Media Entrepreneurship Certificate, taught web design, applied design, and game design courses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 5 -->
+            <div class="timeline-item" style="position: relative; margin-bottom: 50px;">
+                <div class="row align-items-center">
+                    <div class="col-md-5 text-end" style="padding-right: 30px;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 5px solid var(--water-welt);">
+                            <h4 style="font-family: 'Oswald', sans-serif; color: var(--night-dive); margin-bottom: 10px; font-size: 1.4rem;">Senior Initiative Coordinator</h4>
+                            <p style="color: var(--water-welt); font-weight: 600; margin-bottom: 8px;">Center for Games & Impact</p>
+                            <p style="color: var(--corbeau); font-size: 0.95rem; margin-bottom: 10px;">Designed Story Builder tool, won Knight Foundation grant, developed educational game initiatives.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <div style="width: 60px; height: 60px; background: var(--water-welt); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 10; border: 5px solid white; box-shadow: 0 0 0 3px var(--water-welt);">
+                            <span style="color: white; font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 0.9rem;">2012</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="padding-left: 30px;">
+                        <p style="color: var(--corbeau); font-weight: 600; font-size: 1.1rem;">2012 - 2015</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Earlier Experience Summary -->
+            <div class="timeline-item" style="position: relative;">
+                <div class="row align-items-center">
+                    <div class="col-12 text-center">
+                        <div style="width: 60px; height: 60px; background: var(--corbeau); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 10; border: 5px solid white; box-shadow: 0 0 0 3px var(--corbeau); margin-bottom: 20px;">
+                            <span style="color: white; font-weight: 700; font-family: 'Oswald', sans-serif; font-size: 0.85rem;">Earlier</span>
+                        </div>
+                        <div style="max-width: 600px; margin: 0 auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            <p style="color: var(--corbeau); font-size: 1rem; margin-bottom: 15px;">
+                                <strong>Additional Experience:</strong> Faculty Associate at ASU New College, Public Information Officer at Arizona-Mexico Commission, Broadcast Specialist in U.S. Army (European Command)
+                            </p>
+                            <a href="#contact" style="color: var(--water-welt); font-weight: 600; text-decoration: none;">View Full CV →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="background-color: var(--corbeau); color: white; padding: 40px 0 20px;">
+    <div class="container">
+        <div class="row">
+            <!-- Left - Brand -->
+            <div class="col-md-4 mb-4">
+                <h4 style="font-family: 'Oswald', sans-serif; margin-bottom: 15px; font-size: 1.5rem;">Juli James</h4>
+                <p style="opacity: 0.8; margin-bottom: 15px;">Learning Experience Designer & Developer</p>
+                <p style="opacity: 0.7; font-size: 0.9rem;">Building educational technology at the intersection of design and code.</p>
+            </div>
+            
+            <!-- Middle - Quick Links -->
+            <div class="col-md-4 mb-4">
+                <h5 style="font-family: 'Oswald', sans-serif; margin-bottom: 15px; font-size: 1.2rem;">Quick Links</h5>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px;"><a href="#about" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">About</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#skills" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Skills</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#projects" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Projects</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#games" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Games</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#experience" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Experience</a></li>
+                    <li style="margin-bottom: 8px;"><a href="#contact" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Right - Social Links -->
+            <div class="col-md-4 mb-4">
+                <h5 style="font-family: 'Oswald', sans-serif; margin-bottom: 15px; font-size: 1.2rem;">Connect</h5>
+                <div style="display: flex; gap: 15px;">
+                    <a href="mailto:juli@julijames.com" style="width: 40px; height: 40px; background: var(--water-welt); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s;">
+                        <span style="font-size: 1.2rem;">📧</span>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; background: var(--water-welt); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s;">
+                        <span style="font-size: 1.2rem;">💼</span>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; background: var(--water-welt); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s;">
+                        <span style="font-size: 1.2rem;">💻</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Copyright -->
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 30px; padding-top: 20px; text-align: center;">
+            <p style="margin: 0; opacity: 0.7; font-size: 0.9rem;">
+                © 2025 Juli James. Built with Bootstrap and lots of ☕
+            </p>
+        </div>
+    </div>
+</footer>
 
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
