@@ -1,0 +1,318 @@
+/* =============================================================
+   Juli James — Colors & Type
+   =============================================================
+   Source of truth: uploads/juli-james-style-guide.pdf + brand-all.pdf
+   Imported via Google Fonts (Oswald, Lora, Nunito — all exact matches
+   to the brand guide; not substitutions).
+   ============================================================= */
+
+/* Oswald + Lora + Nunito regular/medium/semibold/bold come from Google Fonts.
+   Nunito Light/ExtraLight/ExtraBold/Black are self-hosted from the brand-provided TTFs. */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@font-face { font-family:'Nunito'; font-style:normal; font-weight:200; font-display:swap;
+  src:url('fonts/Nunito-ExtraLight.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:italic; font-weight:200; font-display:swap;
+  src:url('fonts/Nunito-ExtraLightItalic.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:normal; font-weight:300; font-display:swap;
+  src:url('fonts/Nunito-Light.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:italic; font-weight:300; font-display:swap;
+  src:url('fonts/Nunito-LightItalic.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:normal; font-weight:800; font-display:swap;
+  src:url('fonts/Nunito-ExtraBold.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:italic; font-weight:800; font-display:swap;
+  src:url('fonts/Nunito-ExtraBoldItalic.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:normal; font-weight:900; font-display:swap;
+  src:url('fonts/Nunito-Black.ttf') format('truetype'); }
+@font-face { font-family:'Nunito'; font-style:italic; font-weight:900; font-display:swap;
+  src:url('fonts/Nunito-BlackItalic.ttf') format('truetype'); }
+
+:root {
+  /* ------------------------------------------------------------
+     CORE PALETTE — six brand swatches, in order from the guide
+     ------------------------------------------------------------ */
+  --jj-teal:       #3E93AE;  /* brand primary / links, midtones */
+  --jj-navy:       #063450;  /* deep anchor / headlines on light */
+  --jj-coral:      #F04D4E;  /* accent / call-outs / errors */
+  --jj-yellow:     #FCBA13;  /* hero accent / CTAs / energy */
+  --jj-dusty:      #84A8B9;  /* muted / supporting */
+  --jj-ink:        #09161E;  /* near-black body ink */
+
+  /* Neutrals (extrapolated so we have a working greyscale) */
+  --jj-white:      #FFFFFF;
+  --jj-paper:      #FAF7F2;  /* warm off-white, matches lifestyle imagery */
+  --jj-cloud:      #EEF2F4;  /* cool off-white */
+  --jj-sand:       #F4E9D4;  /* softened yellow tint */
+  --jj-mist:       #D8E2E7;  /* softened dusty blue */
+  --jj-line:       #E2DDD4;  /* hairline divider on paper */
+  --jj-line-cool:  #C8D4DB;  /* hairline divider on cloud */
+  --jj-ash:        #6B7C85;  /* secondary copy */
+
+  /* ------------------------------------------------------------
+     SEMANTIC TOKENS
+     ------------------------------------------------------------ */
+  --bg:            var(--jj-paper);
+  --bg-alt:        var(--jj-white);
+  --bg-inverse:    var(--jj-navy);
+  --bg-accent:     var(--jj-yellow);
+  --bg-tint:       var(--jj-sand);
+
+  --fg:            var(--jj-ink);
+  --fg-2:          var(--jj-ash);
+  --fg-inverse:    var(--jj-paper);
+  --fg-link:       var(--jj-teal);
+  --fg-link-hover: var(--jj-navy);
+  --fg-accent:     var(--jj-coral);
+
+  --border:        var(--jj-line);
+  --border-cool:   var(--jj-line-cool);
+  --border-strong: var(--jj-navy);
+
+  --success:       #6BAE68;   /* extrapolated, dusty green */
+  --warning:       var(--jj-yellow);
+  --danger:        var(--jj-coral);
+  --info:          var(--jj-teal);
+
+  /* ------------------------------------------------------------
+     TYPE FAMILIES
+     ------------------------------------------------------------ */
+  --font-display:  'Oswald', 'Impact', sans-serif;        /* H1 */
+  --font-serif:    'Lora', 'Georgia', serif;              /* H2 */
+  --font-sans:     'Nunito', system-ui, -apple-system, sans-serif; /* H3, body, button, UI */
+  --font-mono:     ui-monospace, 'SF Mono', 'Menlo', monospace;
+
+  /* ------------------------------------------------------------
+     TYPE SCALE
+     Oswald is condensed — slightly larger sizes compensate.
+     ------------------------------------------------------------ */
+  --fs-display:    clamp(56px, 8vw, 112px);
+  --fs-h1:         clamp(40px, 5vw, 72px);
+  --fs-h2:         clamp(28px, 3.2vw, 44px);
+  --fs-h3:         14px;       /* Nunito caps subtitle — small on purpose */
+  --fs-lead:       20px;
+  --fs-body:       16px;
+  --fs-small:      14px;
+  --fs-micro:      12px;
+  --fs-button:     14px;
+
+  --lh-tight:      1.05;
+  --lh-snug:       1.2;
+  --lh-normal:     1.55;
+  --lh-loose:      1.75;
+
+  --tracking-tight:-0.01em;
+  --tracking-normal:0;
+  --tracking-wide: 0.08em;
+  --tracking-xwide:0.16em;    /* H3 caps, buttons */
+
+  /* ------------------------------------------------------------
+     SPACING — 4px base grid
+     ------------------------------------------------------------ */
+  --sp-0:  0;
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  24px;
+  --sp-6:  32px;
+  --sp-7:  48px;
+  --sp-8:  64px;
+  --sp-9:  96px;
+  --sp-10: 128px;
+
+  /* ------------------------------------------------------------
+     RADII — gentle, editorial. Buttons are square/pill, cards round.
+     ------------------------------------------------------------ */
+  --r-0:   0;
+  --r-1:   2px;
+  --r-2:   6px;
+  --r-3:   12px;
+  --r-4:   20px;
+  --r-pill: 999px;
+
+  /* ------------------------------------------------------------
+     SHADOWS — soft, warm, as if under natural light
+     ------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(9,22,30,0.06);
+  --shadow-sm: 0 2px 6px rgba(9,22,30,0.08);
+  --shadow-md: 0 8px 20px -6px rgba(9,22,30,0.12);
+  --shadow-lg: 0 20px 40px -12px rgba(6,52,80,0.18);
+  --shadow-yellow: 6px 6px 0 var(--jj-yellow);   /* offset block shadow motif */
+  --shadow-coral:  6px 6px 0 var(--jj-coral);
+  --shadow-navy:   6px 6px 0 var(--jj-navy);
+
+  /* ------------------------------------------------------------
+     LAYOUT
+     ------------------------------------------------------------ */
+  --container:     1200px;
+  --container-narrow: 780px;
+  --gutter:        var(--sp-6);
+
+  /* ------------------------------------------------------------
+     MOTION — gentle, nothing bouncy
+     ------------------------------------------------------------ */
+  --ease-out:      cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:      140ms;
+  --dur-base:      220ms;
+  --dur-slow:      420ms;
+}
+
+/* =============================================================
+   SEMANTIC ELEMENT STYLES
+   Apply .jj-type to a container to get brand typography defaults.
+   ============================================================= */
+.jj-type, .jj-type * { box-sizing: border-box; }
+.jj-type {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.jj-type h1, .jj-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;                  /* Oswald Medium — per guide */
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-normal);
+  text-transform: uppercase;
+  color: var(--jj-navy);
+  margin: 0 0 var(--sp-4);
+}
+
+.jj-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-display);
+  line-height: 0.95;
+  text-transform: lowercase;         /* "it's time to grow." style */
+  letter-spacing: var(--tracking-tight);
+  color: var(--jj-navy);
+}
+
+.jj-type h2, .jj-h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-style: normal;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  color: var(--jj-navy);
+  margin: 0 0 var(--sp-4);
+}
+
+.jj-type h2 em, .jj-h2 em {
+  font-style: italic;
+  color: var(--jj-teal);
+}
+
+.jj-type h3, .jj-h3, .jj-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  letter-spacing: var(--tracking-xwide);
+  text-transform: uppercase;
+  color: var(--jj-teal);
+  margin: 0 0 var(--sp-3);
+}
+
+.jj-type p, .jj-p {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  color: var(--fg);
+  margin: 0 0 var(--sp-4);
+  text-wrap: pretty;
+}
+
+.jj-lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-normal);
+  color: var(--fg);
+}
+
+.jj-small    { font-size: var(--fs-small); }
+.jj-micro    { font-size: var(--fs-micro); letter-spacing: 0.04em; }
+
+.jj-type a, .jj-link {
+  color: var(--fg-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.jj-type a:hover, .jj-link:hover { color: var(--fg-link-hover); }
+
+.jj-type code, .jj-code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--jj-cloud);
+  padding: 2px 6px;
+  border-radius: var(--r-2);
+  color: var(--jj-navy);
+}
+
+/* =============================================================
+   BUTTON BASE
+   ============================================================= */
+.jj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-button);
+  letter-spacing: var(--tracking-xwide);
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 2px solid var(--jj-navy);
+  border-radius: var(--r-pill);
+  background: var(--jj-navy);
+  color: var(--jj-paper);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+              background var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out);
+  text-decoration: none;
+}
+.jj-btn:hover  { background: var(--jj-teal); border-color: var(--jj-teal); }
+.jj-btn:active { transform: translateY(1px); }
+
+.jj-btn--primary  { background: var(--jj-yellow); border-color: var(--jj-yellow); color: var(--jj-navy); }
+.jj-btn--primary:hover { background: var(--jj-navy); border-color: var(--jj-navy); color: var(--jj-yellow); }
+
+.jj-btn--ghost    { background: transparent; color: var(--jj-navy); }
+.jj-btn--ghost:hover { background: var(--jj-navy); color: var(--jj-paper); }
+
+.jj-btn--coral    { background: var(--jj-coral); border-color: var(--jj-coral); color: var(--jj-paper); }
+.jj-btn--coral:hover { background: var(--jj-navy); border-color: var(--jj-navy); color: var(--jj-paper); }
+
+/* =============================================================
+   UTILITY SURFACES
+   ============================================================= */
+.jj-card {
+  background: var(--jj-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-sm);
+}
+.jj-card--bold {
+  background: var(--jj-white);
+  border: 2px solid var(--jj-navy);
+  border-radius: var(--r-3);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-yellow);
+}
+
+.jj-divider { height: 1px; background: var(--border); border: 0; margin: var(--sp-6) 0; }
+.jj-divider--hero {
+  height: 2px;
+  width: 48px;
+  background: var(--jj-coral);
+  border: 0;
+  margin: 0 0 var(--sp-5);
+}
