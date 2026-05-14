@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Two Halves of Staff-Led Innovation</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-muted: #5C5C5C;
+    --line: #E5E0D8;
+    --line-strong: #C9C2B6;
+    --brand: #1F5E66;
+    --brand-deep: #14444A;
+    --brand-soft: #E8F0F0;
+    --accent: #C75A3F;
+    --accent-soft: #FBEDE6;
+    --success: #2E7D5B;
+    --success-soft: #E3F1EA;
+    --shadow-sm: 0 1px 2px rgba(20, 30, 40, 0.06);
+    --shadow-md: 0 4px 16px rgba(20, 30, 40, 0.08);
+    --shadow-lg: 0 12px 40px rgba(20, 30, 40, 0.12);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --font-display: "Source Serif Pro", "Iowan Old Style", "Georgia", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* === TOP NAV === */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .topnav__title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topnav__title small {
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-right: 8px;
+  }
+  .topnav__menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    color: var(--ink-muted);
+  }
+  .topnav__menu:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+
+  .progress {
+    height: 3px;
+    width: 100%;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .progress__bar {
+    height: 100%;
+    width: 0%;
+    background: var(--brand);
+    transition: width 0.18s ease-out;
+  }
+
+  /* === COVER === */
+  .cover {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #14444A 0%, #1F5E66 45%, #2E7D7A 100%);
+    color: #FFF;
+    padding: 80px 32px;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.10) 0%, transparent 38%),
+      radial-gradient(circle at 82% 78%, rgba(199, 90, 63, 0.20) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .cover__inner {
+    position: relative;
+    max-width: 820px;
+    text-align: center;
+    z-index: 1;
+  }
+  .cover__eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 32px;
+  }
+  .cover__title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6.4vw, 76px);
+    font-weight: 400;
+    line-height: 1.06;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+  .cover__title em {
+    font-style: italic;
+    color: #F5C8B6;
+  }
+  .cover__subtitle {
+    font-size: clamp(17px, 2vw, 21px);
+    color: rgba(255, 255, 255, 0.86);
+    margin: 0 auto 40px;
+    max-width: 620px;
+    line-height: 1.55;
+  }
+  .cover__byline {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.04em;
+    margin-bottom: 56px;
+  }
+  .cover__byline strong { color: #FFF; font-weight: 600; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn--primary {
+    background: #FFF;
+    color: var(--brand-deep);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24); }
+  .btn--ghost {
+    background: transparent;
+    border: 1.5px solid var(--brand);
+    color: var(--brand);
+  }
+  .btn--ghost:hover { background: var(--brand); color: #FFF; }
+  .btn--solid {
+    background: var(--brand);
+    color: #FFF;
+  }
+  .btn--solid:hover { background: var(--brand-deep); transform: translateY(-1px); }
+  .btn--solid[disabled],
+  .btn--ghost[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* === LESSONS === */
+  .lesson {
+    padding: 96px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lesson:nth-of-type(even) { background: var(--surface); }
+  .lesson__inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .lesson__eyebrow {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 12px;
+  }
+  .lesson__title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 40px;
+    color: var(--ink);
+  }
+  .lesson__body p {
+    margin: 0 0 1.2em;
+  }
+  .lesson__body p:last-child { margin-bottom: 0; }
+  .lesson__body strong { font-weight: 700; color: var(--ink); }
+
+  /* === STATEMENT BLOCK === */
+  .statement {
+    margin: 56px 0;
+    padding: 48px 40px;
+    background: var(--brand-soft);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-md);
+    position: relative;
+  }
+  .statement__mark {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.4;
+    color: var(--brand);
+    position: absolute;
+    top: 36px;
+    left: 24px;
+    opacity: 0.4;
+  }
+  .statement__text {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+    padding-left: 28px;
+  }
+  .statement__text em { color: var(--brand-deep); font-style: italic; }
+
+  .statement--accent {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  .statement--accent .statement__mark { color: var(--accent); }
+  .statement--accent .statement__text em { color: var(--accent); }
+
+  /* === TABS === */
+  .tabs {
+    margin: 48px 0 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .tabs__bar {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: #F4F0E8;
+  }
+  .tabs__btn {
+    flex: 1;
+    padding: 20px 24px;
+    background: transparent;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+    position: relative;
+    text-align: left;
+  }
+  .tabs__btn:hover { color: var(--ink); }
+  .tabs__btn[aria-selected="true"] {
+    color: var(--brand-deep);
+    background: var(--surface);
+  }
+  .tabs__btn[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--brand);
+  }
+  .tabs__btn small {
+    display: block;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 4px;
+  }
+  .tabs__panel {
+    padding: 40px;
+    display: none;
+  }
+  .tabs__panel.is-active { display: block; }
+  .tabs__panel h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+  .tabs__panel p { margin: 0 0 16px; }
+  .tabs__panel ul {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tabs__panel li {
+    padding: 12px 0 12px 32px;
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .tabs__panel li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--brand);
+    border-radius: 50%;
+  }
+  .tabs__panel li strong { color: var(--brand-deep); }
+
+  /* === ACCORDION === */
+  .accordion {
+    margin: 32px 0 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .accordion__item {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .accordion__trigger {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 24px 56px 24px 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: block;
+    position: relative;
+    transition: color 0.15s ease;
+  }
+  .accordion__trigger:hover { color: var(--brand); }
+  .accordion__trigger::after {
+    content: "+";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--brand);
+    font-weight: 300;
+    transition: transform 0.2s ease;
+  }
+  .accordion__item.is-open .accordion__trigger { color: var(--brand-deep); }
+  .accordion__item.is-open .accordion__trigger::after {
+    content: "−";
+    transform: translateY(-50%) rotate(0deg);
+  }
+  .accordion__panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .accordion__panel-inner {
+    padding: 0 0 28px;
+    color: var(--ink-muted);
+  }
+  .accordion__panel-inner p { margin: 0 0 12px; line-height: 1.6; }
+  .accordion__panel-inner p:last-child { margin-bottom: 0; }
+  .accordion__panel-inner strong { color: var(--ink); }
+
+  .accordion-heading {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--brand-deep);
+    margin: 48px 0 0;
+    padding-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  /* === PROCESS BLOCK === */
+  .process {
+    margin: 48px 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .process__step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .process__step:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .process__num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .process__content h4 {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 6px 0 8px;
+    color: var(--ink);
+  }
+  .process__content p {
+    margin: 0;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* === KNOWLEDGE CHECK === */
+  .check {
+    margin: 0;
+    padding: 56px 48px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .check__label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .check__q {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 32px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .check__options {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .check__option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    background: var(--surface);
+  }
+  .check__option:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    transform: translateX(2px);
+  }
+  /* Hide native radio, show a custom circle */
+  .check__option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+  }
+  .check__radio {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .check__option:hover .check__radio { border-color: var(--brand); }
+  .check__radio::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--brand);
+    transform: scale(0);
+    transition: transform 0.18s ease;
+  }
+  .check__option.is-selected .check__radio::after { transform: scale(1); }
+  .check__option.is-selected .check__radio { border-color: var(--brand); }
+
+  .check__text {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .check__text strong { color: var(--ink); font-weight: 700; }
+
+  .check__icon {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #FFF;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .check__option.is-correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .check__option.is-correct .check__radio { display: none; }
+  .check__option.is-correct .check__icon {
+    display: inline-flex;
+    background: var(--success);
+  }
+  .check__option.is-wrong {
+    border-color: #C7503F;
+    background: #FBE9E5;
+  }
+  .check__option.is-wrong .check__radio { display: none; }
+  .check__option.is-wrong .check__icon {
+    display: inline-flex;
+    background: #C7503F;
+  }
+  .check__option.is-disabled {
+    pointer-events: none;
+  }
+  .check__option.is-disabled:not(.is-correct):not(.is-wrong) {
+    opacity: 0.55;
+  }
+  .check__feedback {
+    display: none;
+    padding: 22px 26px;
+    background: var(--bg);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-sm);
+    margin-top: 8px;
+  }
+  .check__feedback.is-visible { display: block; }
+  .check__feedback h5 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin: 0 0 10px;
+  }
+  .check__feedback.is-correct { border-left-color: var(--success); }
+  .check__feedback.is-correct h5 { color: var(--success); }
+  .check__feedback p { margin: 0; color: var(--ink-muted); line-height: 1.6; font-size: 15px; }
+
+  /* === CONTINUE GATE === */
+  .gate {
+    text-align: center;
+    margin: 56px 0 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .gate__hint {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  /* === CLOSING / AUTHOR === */
+  .closing {
+    background: linear-gradient(180deg, #FAF7F2 0%, #F0EBE0 100%);
+    padding: 96px 32px;
+    text-align: center;
+  }
+  .closing__inner { max-width: 680px; margin: 0 auto; }
+  .closing__title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 24px;
+    color: var(--ink);
+  }
+  .closing__body {
+    color: var(--ink-muted);
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0 0 48px;
+  }
+  .author {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 28px 16px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+  .author__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+  }
+  .author__meta { text-align: left; }
+  .author__name { font-weight: 600; color: var(--ink); font-size: 14px; }
+  .author__role { color: var(--ink-muted); font-size: 13px; }
+
+  /* === FOOTER === */
+  .footer {
+    padding: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 720px) {
+    .lesson { padding: 64px 24px; }
+    .cover { padding: 64px 24px; min-height: 80vh; }
+    .statement { padding: 32px 24px 32px 28px; }
+    .statement__mark { left: 12px; top: 24px; font-size: 48px; }
+    .statement__text { padding-left: 8px; }
+    .tabs__panel { padding: 28px 24px; }
+    .tabs__btn { padding: 16px 18px; font-size: 14px; }
+    .tabs__btn small { font-size: 11px; }
+    .check { padding: 36px 24px; }
+    .process__step { grid-template-columns: 48px 1fr; gap: 16px; padding: 22px; }
+    .process__num { width: 44px; height: 44px; font-size: 20px; }
+    .topnav__inner { padding: 12px 20px; }
+    .closing { padding: 64px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav">
+  <div class="topnav__inner">
+    <button class="topnav__menu" aria-label="Menu" title="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topnav__title"><small>Field Guide ·</small> The Two Halves of Staff-Led Innovation</div>
+  </div>
+  <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+</nav>
+
+<!-- ============ COVER ============ -->
+<section class="cover" id="cover">
+  <div class="cover__inner">
+    <span class="cover__eyebrow">Field Guide · 8 min</span>
+    <h1 class="cover__title">The <em>Two Halves</em> of Staff-Led Innovation</h1>
+    <p class="cover__subtitle">Why the build half of a project keeps getting easier — and why the adoption half is what actually decides whether the work lands.</p>
+    <div class="cover__byline">
+      <strong>Juli James</strong> &nbsp;·&nbsp; Ed Dev &nbsp;·&nbsp; UNT Health Fort Worth &nbsp;·&nbsp; FY26
+    </div>
+    <a href="#lesson-1" class="btn btn--primary">
+      Start Lesson
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ LESSON 1: CORE ASYMMETRY ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lesson__inner">
+    <span class="lesson__eyebrow">Lesson 01 · The Core Asymmetry</span>
+    <h2 class="lesson__title">A shift you've probably already noticed</h2>
+
+    <div class="lesson__body">
+      <p>AI-assisted development has dramatically lowered the cost of the <strong>build half</strong> of staff-led innovation. Staff without a traditional engineering background can now produce functional tools — given enough specification skill and time.</p>
+
+      <p>The <strong>adoption half</strong> — onboarding scaffolds, integration into existing workflows, the institutional context that makes a would-be user invest the activation energy to actually use the tool — costs the same as it always did. And it typically does not sit inside a single staff builder's scope.</p>
+
+      <div class="statement">
+        <span class="statement__mark">"</span>
+        <p class="statement__text">That asymmetry shapes what staff-led innovation <em>can</em> and <em>can't</em> accomplish on its own. Recognizing it changes how a project should be planned, scoped, and resourced.</p>
+      </div>
+
+      <p>This field guide walks you through both halves: the discipline questions for the build, the structural questions for adoption, and the decision points where the two have to meet.</p>
+    </div>
+
+    <div class="gate">
+      <p class="gate__hint">Ready when you are</p>
+      <a href="#lesson-2" class="btn btn--solid">Continue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 2: TABS ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lesson__inner">
+    <span class="lesson__eyebrow">Lesson 02 · The Two Halves</span>
+    <h2 class="lesson__title">Compare the build half and the adoption half</h2>
+
+    <div class="lesson__body">
+      <p>The two halves of a staff-led tool project are not symmetrical. They have different cost curves, different owners, and different failure modes. Switch between the tabs below to see each half on its own terms.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="The two halves">
+      <div class="tabs__bar">
+        <button class="tabs__btn" role="tab" aria-selected="true" data-tab="build">
+          <small>Half One</small>
+          The Build
+        </button>
+        <button class="tabs__btn" role="tab" aria-selected="false" data-tab="adoption">
+          <small>Half Two</small>
+          The Adoption
+        </button>
+      </div>
+
+      <div class="tabs__panel is-active" id="panel-build" role="tabpanel">
+        <h3>The cost of building has fallen.</h3>
+        <p>With AI-assisted development, a staff member who can write a clear scope document, a real use case, and outcome-shaped specifications can produce a functional tool. The leverage now lives in specification — not in writing code.</p>
+        <ul>
+          <li><strong>Cost curve.</strong> Falling, sometimes sharply, when the builder is fluent in specification.</li>
+          <li><strong>Owner.</strong> The staff builder, working largely solo.</li>
+          <li><strong>Failure mode.</strong> Scope creep, infrastructure debt, and quality concerns bolted on at the end instead of designed in from the start.</li>
+        </ul>
+      </div>
+
+      <div class="tabs__panel" id="panel-adoption" role="tabpanel">
+        <h3>The cost of adoption hasn't budged.</h3>
+        <p>Onboarding scaffolds, workflow integration, and institutional context still cost what they've always cost. They don't get cheaper just because the tool got cheaper to build — and they rarely fit inside a single builder's scope.</p>
+        <ul>
+          <li><strong>Cost curve.</strong> Flat. Unchanged by the AI cost reduction on the build side.</li>
+          <li><strong>Owner.</strong> Distributed — leadership, facilitators, integrators, and the would-be user's own context all play a role.</li>
+          <li><strong>Failure mode.</strong> The tool exists but isn't used. People engage thoughtfully for fifteen minutes and never come back.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gate">
+      <p class="gate__hint">Ready when you are</p>
+      <a href="#lesson-3" class="btn btn--solid">Continue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 3: DISCIPLINE QUESTIONS ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lesson__inner">
+    <span class="lesson__eyebrow">Lesson 03 · Discipline Questions</span>
+    <h2 class="lesson__title">Questions to ask on each side</h2>
+
+    <div class="lesson__body">
+      <p>Each half has its own discipline questions. The build-side questions help you keep the work load-bearing. The adoption-side questions help you name what would have to be true for the work to actually land.</p>
+
+      <h3 class="accordion-heading">Build half — discipline questions</h3>
+      <div class="accordion" role="list">
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">Scope</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>What is the smallest version of this tool that solves the actual problem? Anything beyond that is a <strong>choice, not a requirement</strong>.</p>
+              <p>What infrastructure am I taking on with this build — servers, accounts, hosting, stored data? Can I solve the same user problem with less? (More build means more maintenance.)</p>
+              <p>What am I building because the tech is interesting, vs. what the user actually needs?</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">Design Quality</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>Which quality concerns am I designing <strong>in</strong> from the start vs. bolting <strong>on</strong> at the end?</p>
+              <p>Accessibility is the canonical test — but the same question applies to data privacy, security, and performance. Each one is dramatically cheaper to design in than to retrofit.</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">AI-Assisted Readiness</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>Can I write a clear scope document, a real use case, and outcome-shaped specifications for what I want?</p>
+              <p>If yes, the build cost is lower than ever. If not, invest in the specification work first — <strong>that is where the leverage now lives, not in writing code</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="accordion-heading">Adoption half — structural questions</h3>
+      <div class="accordion" role="list">
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">Onboarding Scaffolds</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>First-use experiences, starter templates, walkthroughs that get a user from zero to a working artifact.</p>
+              <p>Without these, even the friendliest expert user will stall in the first session and not return.</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">Workflow Integration</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>Clarity on the existing process this tool slots into, and the friction it removes from that process.</p>
+              <p>A tool that asks users to invent a new workflow around it almost never gets traction.</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">Institutional Context</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>A reason for the would-be user to invest activation energy <strong>now</strong>. A mandate, a strategic initiative, an integration with something they already use, a course they're already redesigning.</p>
+              <p>"Available" isn't a reason. "Aligned with what I have to do this semester" is.</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">Designated Facilitation Time</button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+              <p>Someone whose job, in part, is to help users cross the gap from <em>aware of the tool</em> to <em>using the tool</em>.</p>
+              <p>This is rarely the same person as the builder. If it isn't named, it doesn't happen by default.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="statement statement--accent" style="margin-top: 56px;">
+        <span class="statement__mark">"</span>
+        <p class="statement__text">If the adoption half can't be resourced, is the tool still worth building anyway? Sometimes yes — for proof of concept, capability building, scholarly contribution. <em>Naming the question explicitly is how it gets answered well.</em></p>
+      </div>
+    </div>
+
+    <div class="gate">
+      <p class="gate__hint">Ready when you are</p>
+      <a href="#lesson-4" class="btn btn--solid">Continue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 4: DECISION PATH ============ -->
+<section class="lesson" id="lesson-4">
+  <div class="lesson__inner">
+    <span class="lesson__eyebrow">Lesson 04 · The Decision Path</span>
+    <h2 class="lesson__title">Before you extend or ship any current project</h2>
+
+    <div class="lesson__body">
+      <p>Walk the project through both halves before adding more scope. The point isn't to slow the work down — it's to keep the work load-bearing and to surface decisions that would otherwise be made by drift.</p>
+    </div>
+
+    <div class="process">
+      <div class="process__step">
+        <div class="process__num">1</div>
+        <div class="process__content">
+          <h4>Walk the build side</h4>
+          <p>What scope am I taking on that isn't load-bearing? Which discipline questions am I avoiding? What am I building because the tech is interesting rather than because the user needs it?</p>
+        </div>
+      </div>
+      <div class="process__step">
+        <div class="process__num">2</div>
+        <div class="process__content">
+          <h4>Walk the adoption side</h4>
+          <p>What would have to be true for this tool to be <em>used</em>, not just available? Which of those conditions exist now? Which don't? Who is responsible for the conditions that don't yet exist?</p>
+        </div>
+      </div>
+      <div class="process__step">
+        <div class="process__num">3</div>
+        <div class="process__content">
+          <h4>Name the decision point</h4>
+          <p>If the adoption conditions don't exist and can't be created within scope, say so explicitly. Then decide: keep building, pivot scope, or hand off — rather than letting the project drift into <em>exists but isn't used</em> by default.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gate">
+      <p class="gate__hint">Test your understanding</p>
+      <a href="#check" class="btn btn--solid">Knowledge Check
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KNOWLEDGE CHECK ============ -->
+<section class="lesson" id="check">
+  <div class="lesson__inner">
+    <div class="check">
+      <span class="check__label">Knowledge Check</span>
+      <h2 class="check__q">A staff-built tool launches with strong functionality but six months later sees almost no use. According to the Two Halves framework, what is most likely missing?</h2>
+      <ul class="check__options" id="checkOptions">
+        <li class="check__option" data-correct="false" data-value="a" tabindex="0" role="button" aria-label="More features">
+          <span class="check__radio" aria-hidden="true"></span>
+          <span class="check__icon" aria-hidden="true">✕</span>
+          <span class="check__text"><strong>More features</strong> — the build wasn't comprehensive enough to meet user needs.</span>
+          <input type="radio" name="q1" value="a" tabindex="-1">
+        </li>
+        <li class="check__option" data-correct="true" data-value="b" tabindex="0" role="button" aria-label="Adoption-half conditions">
+          <span class="check__radio" aria-hidden="true"></span>
+          <span class="check__icon" aria-hidden="true">✓</span>
+          <span class="check__text"><strong>Adoption-half conditions</strong> — onboarding, workflow integration, institutional context, or designated facilitation time.</span>
+          <input type="radio" name="q1" value="b" tabindex="-1">
+        </li>
+        <li class="check__option" data-correct="false" data-value="c" tabindex="0" role="button" aria-label="A better launch announcement">
+          <span class="check__radio" aria-hidden="true"></span>
+          <span class="check__icon" aria-hidden="true">✕</span>
+          <span class="check__text"><strong>A better launch announcement</strong> — users didn't know the tool existed.</span>
+          <input type="radio" name="q1" value="c" tabindex="-1">
+        </li>
+        <li class="check__option" data-correct="false" data-value="d" tabindex="0" role="button" aria-label="A different builder">
+          <span class="check__radio" aria-hidden="true"></span>
+          <span class="check__icon" aria-hidden="true">✕</span>
+          <span class="check__text"><strong>A different builder</strong> — the wrong person built the wrong thing.</span>
+          <input type="radio" name="q1" value="d" tabindex="-1">
+        </li>
+      </ul>
+      <div class="check__feedback" id="checkFeedback">
+        <h5 id="checkFeedbackTitle">Not quite</h5>
+        <p id="checkFeedbackBody"></p>
+      </div>
+    </div>
+
+    <div class="gate">
+      <a href="#closing" class="btn btn--solid" id="checkContinue" disabled>Continue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing" id="closing">
+  <div class="closing__inner">
+    <h2 class="closing__title">The point isn't to prevent staff-led innovation.</h2>
+    <p class="closing__body">It's to make sure what gets built does the work it was meant to do — and that what doesn't get the support to be adopted is at least <strong>known not to</strong>, rather than discovered later.</p>
+    <div class="author">
+      <div class="author__avatar">JJ</div>
+      <div class="author__meta">
+        <div class="author__name">Juli James</div>
+        <div class="author__role">Instructional Designer · Ed Dev · UNT Health Fort Worth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Drawn from the Story Builder rebuild. Generalized for any staff-led tool-build cycle. &nbsp;·&nbsp; FY26
+</footer>
+
+<script>
+  // === Progress bar tied to scroll ===
+  const progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const total = h.scrollHeight - h.clientHeight;
+    const pct = total > 0 ? Math.min(100, (scrolled / total) * 100) : 0;
+    progressBar.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // === Tabs ===
+  document.querySelectorAll('.tabs').forEach(tabs => {
+    const buttons = tabs.querySelectorAll('.tabs__btn');
+    const panels = tabs.querySelectorAll('.tabs__panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        panels.forEach(p => {
+          p.classList.toggle('is-active', p.id === 'panel-' + target);
+        });
+      });
+    });
+  });
+
+  // === Accordion ===
+  document.querySelectorAll('.accordion__trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.parentElement;
+      const panel = item.querySelector('.accordion__panel');
+      const isOpen = item.classList.contains('is-open');
+      if (isOpen) {
+        panel.style.maxHeight = '0px';
+        item.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      } else {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // === Knowledge check ===
+  const options = document.querySelectorAll('#checkOptions .check__option');
+  const feedback = document.getElementById('checkFeedback');
+  const feedbackTitle = document.getElementById('checkFeedbackTitle');
+  const feedbackBody = document.getElementById('checkFeedbackBody');
+  const continueBtn = document.getElementById('checkContinue');
+
+  const correctMsg = "The build half is rarely the bottleneck once a tool is functional. Sustained use depends on adoption-half conditions — onboarding scaffolds that get users to a working artifact, integration with existing workflow, an institutional reason to invest the activation energy now, and someone whose job includes helping users cross the gap. Without those, even a well-built tool drifts into 'exists but isn't used.'";
+  const wrongMsgs = {
+    a: "More features rarely fixes low adoption — and often makes it worse by raising the activation cost. The friction is structural to any new tool entering an established workflow, regardless of how feature-rich the tool is.",
+    c: "Awareness alone doesn't drive adoption. Users may have heard about the tool, but without onboarding, workflow integration, and an institutional reason to invest activation energy, they won't return after the first session.",
+    d: "The framework is about structural conditions, not individual blame. Even a well-matched builder can produce a tool that doesn't get used if the adoption half isn't resourced."
+  };
+
+  function handleAnswer(opt) {
+    if (opt.classList.contains('is-disabled')) return;
+    const isCorrect = opt.dataset.correct === 'true';
+    const val = opt.dataset.value;
+
+    // mark the chosen option visually
+    opt.classList.add('is-selected');
+    const input = opt.querySelector('input');
+    if (input) input.checked = true;
+
+    // lock all options; mark correct/wrong
+    options.forEach(o => {
+      o.classList.add('is-disabled');
+      if (o.dataset.correct === 'true') o.classList.add('is-correct');
+    });
+    if (!isCorrect) opt.classList.add('is-wrong');
+
+    // show feedback
+    feedback.classList.add('is-visible');
+    if (isCorrect) {
+      feedback.classList.add('is-correct');
+      feedbackTitle.textContent = "That's it.";
+      feedbackBody.textContent = correctMsg;
+    } else {
+      feedback.classList.remove('is-correct');
+      feedbackTitle.textContent = 'Not quite.';
+      feedbackBody.textContent = wrongMsgs[val] || 'Review the adoption-half conditions and try again.';
+    }
+    continueBtn.removeAttribute('disabled');
+  }
+
+  options.forEach(opt => {
+    opt.addEventListener('click', () => handleAnswer(opt));
+    opt.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleAnswer(opt);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

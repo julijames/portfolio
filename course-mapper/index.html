@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Mapper — A Retrospective</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface-2: #FBF9F4;
+    --ink: #161821;
+    --ink-muted: #5A5E6B;
+    --ink-soft: #8A8E9B;
+    --line: #E3DFD5;
+    --line-strong: #C5BFB1;
+    --brand: #2D3675;
+    --brand-deep: #1B2154;
+    --brand-soft: #ECEEF7;
+    --accent: #B0823C;
+    --accent-soft: #F5EBD8;
+    --success: #2E7D5B;
+    --success-soft: #E3F1EA;
+    --shadow-sm: 0 1px 2px rgba(15, 20, 30, 0.05);
+    --shadow-md: 0 4px 16px rgba(15, 20, 30, 0.08);
+    --shadow-lg: 0 14px 44px rgba(15, 20, 30, 0.14);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --font-display: "Source Serif Pro", "Iowan Old Style", "Georgia", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --nav-width: 320px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* === LAYOUT === */
+  .app {
+    display: grid;
+    grid-template-columns: var(--nav-width) 1fr;
+    min-height: 100vh;
+  }
+
+  /* === SIDEBAR === */
+  .sidebar {
+    background: var(--brand-deep);
+    color: #FFF;
+    padding: 32px 28px 40px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar__brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 14px;
+  }
+  .sidebar__title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.18;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+    color: #FFF;
+  }
+  .sidebar__subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .sidebar__progress-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sidebar__progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .sidebar__progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.28s ease;
+  }
+
+  .lesson-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lesson-list__item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: background 0.15s ease, color 0.15s ease;
+    border: none;
+    background: transparent;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .lesson-list__item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFF;
+  }
+  .lesson-list__item.is-active {
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFF;
+  }
+  .lesson-list__num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.65);
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+  .lesson-list__item.is-active .lesson-list__num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFF;
+  }
+  .lesson-list__item.is-complete .lesson-list__num {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #FFF;
+  }
+  .lesson-list__item.is-complete .lesson-list__num::after { content: "✓"; }
+  .lesson-list__item.is-complete .lesson-list__num span { display: none; }
+  .lesson-list__small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 2px;
+  }
+  .lesson-list__item.is-active .lesson-list__small {
+    color: var(--accent);
+  }
+
+  .sidebar__author {
+    margin-top: auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.55;
+  }
+  .sidebar__author strong { color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+
+  /* === MAIN === */
+  .main {
+    overflow-x: hidden;
+  }
+  .main__topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(247, 245, 240, 0.94);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .main__topbar-menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    padding: 0;
+  }
+  .main__topbar-menu:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+
+  /* === SIDEBAR BACKDROP (mobile only) === */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 18, 32, 0.55);
+    z-index: 90;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  .sidebar-backdrop.is-visible {
+    display: block;
+    opacity: 1;
+  }
+  .main__topbar-current {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .main__topbar-sep {
+    color: var(--ink-soft);
+  }
+
+  /* === LESSON CONTAINER === */
+  .lesson {
+    display: none;
+    padding: 64px 56px 96px;
+    max-width: 860px;
+    margin: 0 auto;
+    animation: fadeIn 0.32s ease;
+  }
+  .lesson.is-active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lesson__eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 14px;
+  }
+  .lesson__title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.4vw, 46px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    margin: 0 0 24px;
+    color: var(--ink);
+  }
+  .lesson__lede {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0 0 48px;
+    font-weight: 400;
+  }
+  .lesson__body p {
+    margin: 0 0 1.2em;
+  }
+  .lesson__body p:last-child { margin-bottom: 0; }
+  .lesson__body strong { color: var(--ink); font-weight: 700; }
+  .lesson__body h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    margin: 56px 0 16px;
+    color: var(--ink);
+  }
+  .lesson__body h4 {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin: 40px 0 12px;
+    color: var(--brand);
+  }
+
+  /* === COVER LESSON === */
+  .cover {
+    text-align: center;
+    padding: 96px 56px 80px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .cover__eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 32px;
+  }
+  .cover__title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6.6vw, 76px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.024em;
+    margin: 0 0 24px;
+    color: var(--ink);
+  }
+  .cover__title em {
+    font-style: italic;
+    color: var(--brand);
+  }
+  .cover__sub {
+    font-size: clamp(18px, 2vw, 22px);
+    color: var(--ink-muted);
+    margin: 0 auto 40px;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .cover__meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+  .cover__meta span strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .cover__hero {
+    position: relative;
+    height: 220px;
+    margin: 0 0 48px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 55%, #5862A0 100%);
+    overflow: hidden;
+  }
+  .cover__hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(176, 130, 60, 0.20) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+  }
+  /* Decorative "course map" grid pattern on hero */
+  .cover__hero-grid {
+    position: absolute;
+    inset: 28px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px;
+    opacity: 0.55;
+  }
+  .cover__hero-grid div {
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .cover__hero-grid div:nth-child(3),
+  .cover__hero-grid div:nth-child(8),
+  .cover__hero-grid div:nth-child(14),
+  .cover__hero-grid div:nth-child(20) {
+    background: rgba(176, 130, 60, 0.34);
+    border-color: rgba(176, 130, 60, 0.5);
+  }
+
+  /* === BUTTONS === */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn--primary {
+    background: var(--brand);
+    color: #FFF;
+    box-shadow: 0 6px 18px rgba(45, 54, 117, 0.28);
+  }
+  .btn--primary:hover {
+    background: var(--brand-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(45, 54, 117, 0.34);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1.5px solid var(--line-strong);
+  }
+  .btn--ghost:hover { border-color: var(--brand); color: var(--brand); }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+  .gate {
+    margin: 64px 0 0;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .gate__meta {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  /* === STATEMENT === */
+  .statement {
+    margin: 48px 0;
+    padding: 44px 40px 44px 56px;
+    background: var(--brand-soft);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-md);
+    position: relative;
+  }
+  .statement__mark {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.4;
+    color: var(--brand);
+    position: absolute;
+    top: 38px;
+    left: 22px;
+    opacity: 0.42;
+  }
+  .statement__text {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.3vw, 25px);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+  }
+  .statement__text em {
+    color: var(--brand);
+    font-style: italic;
+  }
+  .statement--accent {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  .statement--accent .statement__mark { color: var(--accent); }
+  .statement--accent .statement__text em { color: var(--accent); }
+
+  /* === TABS === */
+  .tabs {
+    margin: 40px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .tabs__bar {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    overflow-x: auto;
+  }
+  .tabs__btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 18px 22px;
+    background: transparent;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+    position: relative;
+    text-align: left;
+  }
+  .tabs__btn small {
+    display: block;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 4px;
+  }
+  .tabs__btn:hover { color: var(--ink); }
+  .tabs__btn[aria-selected="true"] {
+    color: var(--brand-deep);
+    background: var(--surface);
+  }
+  .tabs__btn[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .tabs__panel {
+    padding: 36px;
+    display: none;
+  }
+  .tabs__panel.is-active { display: block; }
+  .tabs__panel h4 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 14px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .tabs__panel p { margin: 0 0 12px; color: var(--ink); }
+  .tabs__panel p:last-child { margin-bottom: 0; }
+
+  /* === PROCESS BLOCK === */
+  .process {
+    margin: 40px 0;
+    display: grid;
+    gap: 16px;
+  }
+  .process__step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 22px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .process__step:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .process__num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+  }
+  .process__content h4 {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 4px 0 6px;
+    color: var(--ink);
+  }
+  .process__content .process__baseline {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 14px 0 4px;
+  }
+  .process__content p {
+    margin: 0 0 6px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+
+  /* === ACCORDION === */
+  .accordion {
+    margin: 32px 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .accordion__item {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .accordion__trigger {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 22px 56px 22px 0;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: block;
+    position: relative;
+    transition: color 0.15s ease;
+  }
+  .accordion__trigger:hover { color: var(--brand); }
+  .accordion__trigger::after {
+    content: "+";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--brand);
+    font-weight: 300;
+    transition: transform 0.2s ease;
+  }
+  .accordion__item.is-open .accordion__trigger { color: var(--brand); }
+  .accordion__item.is-open .accordion__trigger::after { content: "−"; }
+  .accordion__panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .accordion__panel-inner {
+    padding: 0 0 24px;
+    color: var(--ink-muted);
+    font-size: 16px;
+  }
+  .accordion__panel-inner p { margin: 0 0 10px; line-height: 1.6; }
+  .accordion__panel-inner p:last-child { margin-bottom: 0; }
+  .accordion__panel-inner strong { color: var(--ink); }
+  .accordion__panel-inner em { color: var(--brand); font-style: italic; }
+
+  /* === KNOWLEDGE CHECK === */
+  .check {
+    margin: 48px 0 0;
+    padding: 48px 44px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .check__label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .check__q {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 28px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .check__options {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .check__option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .check__option:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    transform: translateX(2px);
+  }
+  .check__option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0; height: 0;
+  }
+  .check__radio {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease;
+  }
+  .check__option:hover .check__radio { border-color: var(--brand); }
+  .check__radio::after {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--brand);
+    transform: scale(0);
+    transition: transform 0.18s ease;
+  }
+  .check__option.is-selected .check__radio::after { transform: scale(1); }
+  .check__option.is-selected .check__radio { border-color: var(--brand); }
+  .check__text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .check__text strong { color: var(--ink); font-weight: 700; }
+  .check__icon {
+    flex: 0 0 22px;
+    width: 22px; height: 22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #FFF;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .check__option.is-correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .check__option.is-correct .check__radio { display: none; }
+  .check__option.is-correct .check__icon { display: inline-flex; background: var(--success); }
+  .check__option.is-wrong {
+    border-color: #C7503F;
+    background: #FBE9E5;
+  }
+  .check__option.is-wrong .check__radio { display: none; }
+  .check__option.is-wrong .check__icon { display: inline-flex; background: #C7503F; }
+  .check__option.is-disabled { pointer-events: none; }
+  .check__option.is-disabled:not(.is-correct):not(.is-wrong) { opacity: 0.55; }
+
+  .check__feedback {
+    display: none;
+    padding: 22px 26px;
+    background: var(--bg);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-sm);
+    margin-top: 4px;
+  }
+  .check__feedback.is-visible { display: block; }
+  .check__feedback h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin: 0 0 8px;
+  }
+  .check__feedback.is-correct { border-left-color: var(--success); }
+  .check__feedback.is-correct h5 { color: var(--success); }
+  .check__feedback p { margin: 0; color: var(--ink-muted); line-height: 1.6; font-size: 15px; }
+
+  /* === FRAMEWORK CALLOUT === */
+  .callout {
+    margin: 40px 0;
+    padding: 26px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .callout__icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .callout__label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .callout__body {
+    font-size: 15px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .callout__body strong { color: var(--ink); }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 960px) {
+    .app { grid-template-columns: 1fr; }
+
+    /* Sidebar becomes a slide-in drawer */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 86vw;
+      max-width: 340px;
+      height: 100vh;
+      transform: translateX(-100%);
+      transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100;
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.0);
+    }
+    .sidebar.is-open {
+      transform: translateX(0);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Hamburger appears in the topbar */
+    .main__topbar-menu { display: inline-flex; }
+    .main__topbar { padding: 12px 20px; }
+
+    .lesson { padding: 48px 24px 80px; }
+    .cover { padding: 56px 24px; }
+    .statement { padding: 32px 24px 32px 56px; }
+    .tabs__panel { padding: 28px 24px; }
+    .check { padding: 36px 24px; }
+    .process__step { grid-template-columns: 44px 1fr; padding: 22px; gap: 16px; }
+    .process__num { width: 40px; height: 40px; font-size: 18px; }
+    .callout { grid-template-columns: 1fr; }
+    .callout__icon { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Backdrop overlay (mobile only) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">Field Course · 18 min</div>
+    <h1 class="sidebar__title">Course Mapper: A Retrospective</h1>
+    <p class="sidebar__subtitle">A functional prototype for mapping outcomes, modules, activities, and assessments — and the thinking that shaped it.</p>
+
+    <div class="sidebar__progress-label"><span>Progress</span><span id="progressText">0%</span></div>
+    <div class="sidebar__progress"><div class="sidebar__progress-bar" id="progressBar"></div></div>
+
+    <ul class="lesson-list" id="lessonList">
+      <li>
+        <button class="lesson-list__item is-active" data-lesson="cover">
+          <span class="lesson-list__num"><span>·</span></span>
+          <span>
+            <span class="lesson-list__small">Start here</span>
+            Welcome to the course
+          </span>
+        </button>
+      </li>
+      <li>
+        <button class="lesson-list__item" data-lesson="lesson-1">
+          <span class="lesson-list__num"><span>1</span></span>
+          <span>
+            <span class="lesson-list__small">Lesson 01</span>
+            The problem we're solving
+          </span>
+        </button>
+      </li>
+      <li>
+        <button class="lesson-list__item" data-lesson="lesson-2">
+          <span class="lesson-list__num"><span>2</span></span>
+          <span>
+            <span class="lesson-list__small">Lesson 02</span>
+            What Course Mapper changes
+          </span>
+        </button>
+      </li>
+      <li>
+        <button class="lesson-list__item" data-lesson="lesson-3">
+          <span class="lesson-list__num"><span>3</span></span>
+          <span>
+            <span class="lesson-list__small">Lesson 03</span>
+            What it doesn't solve
+          </span>
+        </button>
+      </li>
+      <li>
+        <button class="lesson-list__item" data-lesson="lesson-4">
+          <span class="lesson-list__num"><span>4</span></span>
+          <span>
+            <span class="lesson-list__small">Lesson 04</span>
+            The thinking behind the design
+          </span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar__author">
+      <strong>Juli James</strong><br>
+      Instructional Designer<br>
+      Ed Dev · UNT Health Fort Worth · FY26
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main">
+    <div class="main__topbar">
+      <button class="main__topbar-menu" id="menuToggle" aria-label="Open lesson menu" aria-expanded="false" aria-controls="lessonList">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span>Course Mapper</span>
+      <span class="main__topbar-sep">›</span>
+      <span class="main__topbar-current" id="topbarCurrent">Welcome</span>
+    </div>
+
+    <!-- ===== COVER ===== -->
+    <section class="lesson is-active" id="cover" data-eyebrow="Welcome">
+      <div class="cover">
+        <span class="cover__eyebrow">Field Course · 18 min</span>
+        <h1 class="cover__title">Course Mapper: <em>A Retrospective</em></h1>
+        <p class="cover__sub">A functional prototype for mapping outcomes, modules, activities, and assessments — and the thinking that shaped it.</p>
+
+        <div class="cover__hero">
+          <div class="cover__hero-grid">
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+          </div>
+        </div>
+
+        <div class="cover__meta">
+          <span><strong>Author</strong>Juli James</span>
+          <span><strong>Team</strong>Ed Dev</span>
+          <span><strong>Cycle</strong>FY26</span>
+          <span><strong>Format</strong>Field course</span>
+        </div>
+
+        <button class="btn btn--primary" data-go="lesson-1">
+          Start Lesson 01
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== LESSON 1 — THE PROBLEM ===== -->
+    <section class="lesson" id="lesson-1" data-eyebrow="Lesson 01 — The problem we're solving">
+      <span class="lesson__eyebrow">Lesson 01 · The Problem We're Solving</span>
+      <h2 class="lesson__title">The friction isn't dramatic. It's accumulated.</h2>
+      <p class="lesson__lede">Course mapping at most institutions is held together by a Word doc template, a chain of emails, and translation work that lives in someone's head. Course Mapper started from naming the workflow that was actually happening — not the one the template was supposed to support.</p>
+
+      <div class="lesson__body">
+        <p>The manual course mapping workflow starts with a Word doc template that has to be found before it can be used. The template lives somewhere in shared storage, comes in two variants (academic credit course and micro credential build), and has minor per-college variations. The most recent version of whichever variant fits the build gets opened — and the workflow begins.</p>
+
+        <p>From there: the high-level course info that doesn't require faculty input gets filled in first. The partially-completed template gets sent to the Subject Matter Expert. Collaboration is one-author-at-a-time and asynchronous — share, wait, return, repeat.</p>
+
+        <div class="statement">
+          <span class="statement__mark">"</span>
+          <p class="statement__text">The friction in this workflow isn't dramatic; it's <em>accumulated</em>. The chase-and-retrofit cycle to recover overview content, alignment mappings, and content drafts — multiplied across modules and across courses — becomes its own significant time cost.</p>
+        </div>
+
+        <h3>Where the workflow gets stuck</h3>
+        <p>The template is one large table, structured around what Quality Matters review will need to see on the Canvas side. The structure is reasonable — it's meant to scaffold both the planning conversation and the eventual Canvas build against a known evaluation rubric. But it carries problems the rest of the workflow then has to absorb. Use the tabs below to look at each one.</p>
+
+        <div class="tabs">
+          <div class="tabs__bar">
+            <button class="tabs__btn" role="tab" aria-selected="true" data-tab="density">
+              <small>Issue 01</small>
+              Content density
+            </button>
+            <button class="tabs__btn" role="tab" aria-selected="false" data-tab="overview">
+              <small>Issue 02</small>
+              Missing overview
+            </button>
+            <button class="tabs__btn" role="tab" aria-selected="false" data-tab="format">
+              <small>Issue 03</small>
+              Format compliance
+            </button>
+            <button class="tabs__btn" role="tab" aria-selected="false" data-tab="surface">
+              <small>Issue 04</small>
+              Collaboration surface
+            </button>
+          </div>
+
+          <div class="tabs__panel is-active" id="panel-density" role="tabpanel">
+            <h4>The table format struggles with content density.</h4>
+            <p>Once modules get bullet-point-heavy or content-heavy, the giant-table-in-a-Word-doc layout becomes unwieldy. CLOs and MLOs typically make it onto the document at the module level, and learning activities and assessments get listed — but the <strong>visual alignment</strong> between MLOs and the specific activities or assessments that satisfy them isn't drawn out. The alignment is conceptually present in the document; it's not visually present on the page.</p>
+            <p>QM review on the Canvas side is fundamentally about visible alignment — can you see that MLO 1.1 is covered by Assignment 1? — so the gap between what the template captures and what review will eventually need has to be closed in someone's head.</p>
+          </div>
+
+          <div class="tabs__panel" id="panel-overview" role="tabpanel">
+            <h4>The template doesn't capture module overview content.</h4>
+            <p>Module overview content is the connective tissue needed to start scaffolding the actual Canvas course structure. The template doesn't ask for it, so faculty rarely provide it in the initial pass.</p>
+            <p>Even when a faculty member returns a "completed" map, the ID is usually chasing them back for module overview content, explicit MLO-to-activity-or-assessment mappings, and the actual content of the activities and assessments themselves.</p>
+          </div>
+
+          <div class="tabs__panel" id="panel-format" role="tabpanel">
+            <h4>Faculty rarely return content in the canonical template.</h4>
+            <p>Some faculty fill out the Word doc as intended; many don't. They deliver their work in whatever format they already think and work in — their own spreadsheets, their own Word documents, or pieces of content scattered across email.</p>
+            <p>The translation work — into whichever shape will eventually become the Canvas build — falls to the ID. The cognitive load of constantly translating across formats is real, and accumulates across every build.</p>
+          </div>
+
+          <div class="tabs__panel" id="panel-surface" role="tabpanel">
+            <h4>The collaboration surface is improvised every time.</h4>
+            <p>Beyond the document itself, the build often accretes a Microsoft Teams channel — sometimes one the ID creates, sometimes one the faculty already had and invites the ID into — and sometimes a OneDrive folder, depending on the faculty member's preferred working style.</p>
+            <p>There is probably an ideal collaboration shape for an ID/SME build. There isn't one ideal shape <em>across</em> faculty right now. The shape gets negotiated for each build, often implicitly.</p>
+          </div>
+        </div>
+
+        <p>The result is a workflow whose work product leaks into wherever the most recent conversation happened, rather than into a single canonical artifact. Email becomes a content repository by default — a small but persistent indicator that the template isn't holding what the work actually requires.</p>
+      </div>
+
+      <div class="gate">
+        <span class="gate__meta">Lesson 1 of 4</span>
+        <button class="btn btn--primary" data-go="lesson-2">
+          Continue to Lesson 02
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== LESSON 2 — WHAT CHANGES ===== -->
+    <section class="lesson" id="lesson-2" data-eyebrow="Lesson 02 — What Course Mapper changes">
+      <span class="lesson__eyebrow">Lesson 02 · What Course Mapper Changes</span>
+      <h2 class="lesson__title">Four shifts that remove work that doesn't have to exist.</h2>
+      <p class="lesson__lede">Course Mapper's speed gains don't come from doing the same work faster. They come from removing chase-and-retrofit work that wouldn't exist if alignment were captured up front — and from making the resulting artifact better, separately from speed.</p>
+
+      <div class="lesson__body">
+        <h3>Where the time savings come from</h3>
+        <p>Four specific steps in the workflow get cheaper. For each one, the manual baseline is what currently happens; the Course Mapper version is what the tool's data model makes possible.</p>
+
+        <div class="process">
+          <div class="process__step">
+            <div class="process__num">1</div>
+            <div class="process__content">
+              <h4>Module-level MLO-to-activity/assessment mapping</h4>
+              <p class="process__baseline">Manual baseline</p>
+              <p>Faculty return a "completed" map that lists activities and assessments but doesn't explicitly link each one to the MLOs it covers. The ID either infers the linkage and tracks it mentally, or sends clarification emails back to faculty.</p>
+              <p class="process__baseline">With Course Mapper</p>
+              <p>The data model requires the MLO linkage at the point an activity or assessment is created. The mapping is captured once, at build time, by the person who actually knows. Eliminates the post-hoc clarification email cycle.</p>
+            </div>
+          </div>
+
+          <div class="process__step">
+            <div class="process__num">2</div>
+            <div class="process__content">
+              <h4>Module overview content collection</h4>
+              <p class="process__baseline">Manual baseline</p>
+              <p>The Word doc template doesn't prompt for module overview content, so faculty rarely provide it in the initial pass. The ID chases faculty for overview text after the fact, often after the rest of the module structure depends on it.</p>
+              <p class="process__baseline">With Course Mapper</p>
+              <p>Module-level overview is part of the data model. Faculty can provide it during the initial pass; if they don't, the gap is visible immediately rather than discovered later — when it's cheapest to address.</p>
+            </div>
+          </div>
+
+          <div class="process__step">
+            <div class="process__num">3</div>
+            <div class="process__content">
+              <h4>Format translation</h4>
+              <p class="process__baseline">Manual baseline</p>
+              <p>Faculty deliver content in spreadsheets, Word docs, scattered emails, or improvised Teams shares. The ID translates each variant into whichever shape will eventually become the Canvas build.</p>
+              <p class="process__baseline">With Course Mapper</p>
+              <p>The data model is the Canvas-ready shape. Content references via links keep the canonical artifact stable even when content lives in Drive, OneDrive, Canvas, or elsewhere. Translation work is replaced with <strong>reference work</strong>.</p>
+            </div>
+          </div>
+
+          <div class="process__step">
+            <div class="process__num">4</div>
+            <div class="process__content">
+              <h4>Structural build vs. content collection</h4>
+              <p class="process__baseline">Manual baseline</p>
+              <p>Content gaps block or delay structural Canvas build, since structure and content are entangled in the same Word doc template.</p>
+              <p class="process__baseline">With Course Mapper</p>
+              <p>The map is structural data. Activities and assessments can exist as placeholders with links attached as content arrives. Content streams in over weeks without blocking the structural work.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Quality improvements — separate from speed</h3>
+        <p>Course Mapper produces a meaningfully better artifact than the manual process, in four ways that are separate from raw speed.</p>
+
+        <div class="accordion">
+          <div class="accordion__item">
+            <button class="accordion__trigger">Alignment is structural, not implied</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>The Word doc template captures CLOs, MLOs, and activities as separate cells in a giant table; the linkages between them live in someone's head or in side notes. Course Mapper makes alignment <strong>first-class data</strong> — every activity and assessment is connected to the MLOs it covers, and every MLO is connected to the CLOs it supports.</p>
+                <p>The Alignment Report consumes this data to show MLO coverage across modules, surfacing gaps that are nearly impossible to see in the Word doc table. QM-review-ready alignment is built in from the start, not retrofitted at the Canvas build stage.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger">The map is a single canonical artifact</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>The manual workflow tends to leak its work product into wherever the most recent conversation happened — email threads, improvised Teams channels, a faculty member's personal spreadsheet.</p>
+                <p>Course Mapper centralizes the structural decisions into one artifact (the JSON export, plus the <code>.docx</code> export for hand-off audiences). Content can still live wherever it actually lives — Drive, Canvas, OneDrive — but the map points to it. <em>The artifact stays stable; the content is referenced, not absorbed.</em></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger">Consistency across courses and across IDs</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>Same data model, same export shape, every time. This matters for the ID who picks up a colleague's course mid-build, for a new hire who needs to learn what a course map looks like, and for QM review on the Canvas side.</p>
+                <p>The Word doc template <em>aspired</em> to this consistency but couldn't enforce it — variations crept in. Course Mapper enforces the shape because <strong>the shape is the data structure</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger">Read-at-a-glance views</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>The Word doc template can't produce a clean, consolidated read of an entire course's alignment without being printed, scrolled through, and squinted at.</p>
+                <p>Course Mapper provides two consolidated views: the <strong>Full Map slide-over panel</strong> inside the builder (useful during build, for catching gaps without leaving the editor), and the standalone <strong>Viewer route</strong> (useful during hand-off — a faculty member or reviewer can upload an exported JSON and see the map in clean read-only form without learning the builder).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="statement statement--accent">
+          <span class="statement__mark">"</span>
+          <p class="statement__text">The information was always required for QM review on the Canvas side. Course Mapper just <em>collects it at a different — and cheaper — point in the workflow</em>.</p>
+        </div>
+      </div>
+
+      <div class="gate">
+        <span class="gate__meta">Lesson 2 of 4</span>
+        <button class="btn btn--primary" data-go="lesson-3">
+          Continue to Lesson 03
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== LESSON 3 — WHAT IT DOESN'T SOLVE ===== -->
+    <section class="lesson" id="lesson-3" data-eyebrow="Lesson 03 — What it doesn't solve">
+      <span class="lesson__eyebrow">Lesson 03 · Scope Honesty</span>
+      <h2 class="lesson__title">Course Mapper is a workflow accelerator, not a substitute for instructional design judgment.</h2>
+      <p class="lesson__lede">Several things still require the same effort with or without the tool. Naming what the tool doesn't solve is part of what keeps the work load-bearing.</p>
+
+      <div class="lesson__body">
+
+        <div class="accordion">
+          <div class="accordion__item">
+            <button class="accordion__trigger">The actual content creation</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>Course Mapper maps content; it doesn't generate it. Faculty (and IDs supporting them) still write the learning activities, assignments, readings, and overview text — in whatever tools they actually create in, whether that's Word, Canvas's rich-text editor, Google Docs, or scribbled notes.</p>
+                <p>The tool points to that content via links; it does not produce it, edit it, or proofread it.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger">SME availability and engagement</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>The underlying "the faculty member has time to invest, and is engaged enough to invest it" problem is not a tool problem. Course Mapper can wait elegantly — auto-save preserves the in-progress map; content can stream in over weeks — but it can't make a busy faculty member respond faster.</p>
+                <p><em>The chase doesn't disappear. It just happens around content delivery rather than around alignment clarification.</em></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger">The learning design thinking itself</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>Choosing the right assessment for a given MLO, scaffolding activities appropriately, calibrating cognitive load across a module — these are judgment calls made by IDs and faculty.</p>
+                <p>The tool surfaces and stores the result of that thinking; it does not replace the thinking. A bad course map and a good course map can both be valid Course Mapper outputs, and <strong>the tool can't tell which is which</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger">Faculty workflow preferences</button>
+            <div class="accordion__panel">
+              <div class="accordion__panel-inner">
+                <p>Course Mapper accepts links to content wherever it lives, which substantially reduces the cost of meeting faculty in their preferred tools. But the tool still has to be used by someone — either the faculty member or the ID acting on their behalf.</p>
+                <p>Faculty who strongly prefer their own spreadsheets aren't forced into Course Mapper; the mapping work simply shifts onto the ID, who then translates the spreadsheet into the map. The translation cost is lower than it was in the canonical-template era, but it isn't zero.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="statement">
+          <span class="statement__mark">"</span>
+          <p class="statement__text">Naming what the tool doesn't solve is part of what keeps the work load-bearing. <em>Recommendations are more credible when they're not universally enthusiastic.</em></p>
+        </div>
+      </div>
+
+      <div class="gate">
+        <span class="gate__meta">Lesson 3 of 4</span>
+        <button class="btn btn--primary" data-go="lesson-4">
+          Continue to Lesson 04
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== LESSON 4 — THE THINKING ===== -->
+    <section class="lesson" id="lesson-4" data-eyebrow="Lesson 04 — The thinking behind the design">
+      <span class="lesson__eyebrow">Lesson 04 · The Thinking Behind the Design</span>
+      <h2 class="lesson__title">A staff-led tool is two projects, not one.</h2>
+      <p class="lesson__lede">Course Mapper's design choices come from a framework called the Two Halves of Staff-Led Innovation — the recognition that the build half of a staff-led tool and the adoption half are not symmetric, and have to be planned differently.</p>
+
+      <div class="lesson__body">
+
+        <div class="callout">
+          <div class="callout__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div>
+            <p class="callout__label">Companion framework</p>
+            <p class="callout__body">This lesson draws on <strong>The Two Halves of Staff-Led Innovation</strong> — a separate field guide that generalizes the pattern Course Mapper revealed. Course Mapper is the first project the framework was designed to be applied to outside of its origin case.</p>
+          </div>
+        </div>
+
+        <h3>Two halves, two cost curves</h3>
+        <p>AI-assisted development has dramatically lowered the cost of building a staff-led tool. The cost of getting it adopted has not budged. The two halves have different cost curves, different owners, and different failure modes — and Course Mapper's design choices reflect that.</p>
+
+        <div class="tabs">
+          <div class="tabs__bar">
+            <button class="tabs__btn" role="tab" aria-selected="true" data-tab="build">
+              <small>Half One</small>
+              Build-half choices
+            </button>
+            <button class="tabs__btn" role="tab" aria-selected="false" data-tab="adoption">
+              <small>Half Two</small>
+              Adoption-half landscape
+            </button>
+          </div>
+
+          <div class="tabs__panel is-active" id="panel-build" role="tabpanel">
+            <h4>The build-half discipline that shaped Course Mapper.</h4>
+            <p>Course Mapper's scope is the smallest version that solves the alignment problem honestly. No server. No real-time collaboration. No content hosting. The tool <strong>references</strong> content rather than absorbing it — which keeps the build small and the maintenance burden proportional.</p>
+            <p>Persistence is local (browser auto-save) plus JSON export. The durable artifact is a file the user keeps wherever they already archive work. Cross-user collaboration is async only — Author A exports, Author B imports.</p>
+            <p>These aren't limitations to apologize for. They're the build-half choices that keep the tool maintainable by a small team without sacrificing the workflow it's meant to support.</p>
+          </div>
+
+          <div class="tabs__panel" id="panel-adoption" role="tabpanel">
+            <h4>The adoption-half landscape Course Mapper enters.</h4>
+            <p><strong>Faculty arrive with established workflows that predate the tool.</strong> Spreadsheet preferences, Teams channels, OneDrive folders — these are patterns built over years. A new tool enters this space competing against habit, not vacuum.</p>
+            <p><strong>There isn't one ideal workflow across faculty.</strong> The right collaboration shape varies by faculty member, by college, by course type. The build-half side can produce "the right tool" for an idealized user; the adoption-half side has to negotiate with N actual users.</p>
+            <p><strong>Course Mapper's link-based design is a deliberate adoption-half accommodation.</strong> Accepting URLs to content wherever it lives reduces the cost of meeting faculty where they already work, rather than asking them to relocate.</p>
+          </div>
+        </div>
+
+        <div class="statement statement--accent">
+          <span class="statement__mark">"</span>
+          <p class="statement__text">Whether the link-based accommodation is <em>sufficient</em> — whether the activation cost of using a new tool at all is low enough relative to the friction it removes — is the open empirical question beta testing should answer.</p>
+        </div>
+
+        <!-- KNOWLEDGE CHECK -->
+        <div class="check">
+          <span class="check__label">Knowledge Check</span>
+          <h2 class="check__q">Course Mapper accepts URLs to content (in Canvas, Drive, OneDrive, etc.) rather than hosting the content itself. According to the design rationale, what problem does this choice address?</h2>
+          <ul class="check__options" id="checkOptions">
+            <li class="check__option" data-correct="false" data-value="a" tabindex="0" role="button">
+              <span class="check__radio" aria-hidden="true"></span>
+              <span class="check__icon" aria-hidden="true">✕</span>
+              <span class="check__text"><strong>It makes the tool faster to use.</strong> Fewer screens means less time per build.</span>
+              <input type="radio" name="kc" value="a" tabindex="-1">
+            </li>
+            <li class="check__option" data-correct="true" data-value="b" tabindex="0" role="button">
+              <span class="check__radio" aria-hidden="true"></span>
+              <span class="check__icon" aria-hidden="true">✓</span>
+              <span class="check__text"><strong>It reduces the activation cost of adoption</strong> by meeting faculty where their content already lives, rather than asking them to relocate it.</span>
+              <input type="radio" name="kc" value="b" tabindex="-1">
+            </li>
+            <li class="check__option" data-correct="false" data-value="c" tabindex="0" role="button">
+              <span class="check__radio" aria-hidden="true"></span>
+              <span class="check__icon" aria-hidden="true">✕</span>
+              <span class="check__text"><strong>It removes the need for content review.</strong> If content lives elsewhere, the tool doesn't have to evaluate it.</span>
+              <input type="radio" name="kc" value="c" tabindex="-1">
+            </li>
+            <li class="check__option" data-correct="false" data-value="d" tabindex="0" role="button">
+              <span class="check__radio" aria-hidden="true"></span>
+              <span class="check__icon" aria-hidden="true">✕</span>
+              <span class="check__text"><strong>It lets the tool work offline.</strong> Linked content stays accessible even when the tool isn't connected.</span>
+              <input type="radio" name="kc" value="d" tabindex="-1">
+            </li>
+          </ul>
+          <div class="check__feedback" id="checkFeedback">
+            <h5 id="checkFeedbackTitle">Not quite</h5>
+            <p id="checkFeedbackBody"></p>
+          </div>
+        </div>
+
+        <h3>Where this work goes next</h3>
+        <p>Course Mapper closes FY26 as a functional prototype with a clear scope-honesty story. The FY27 bucket has been deliberately separated: revised visual interface, platform-agnostic framing, fall 2026 ACC faculty pilot, and a content-continuity feature that emerged from the AWS and Canvas outages of FY25–FY26.</p>
+        <p>What beta testing will surface is whether the link-based design's adoption-half accommodation is enough to bridge the gap between "willing to give feedback" and "willing to invest sustained time in a real build." If it is, Course Mapper's adoption story moves meaningfully past the pattern its predecessor tool revealed. If it isn't, the framework that named the gap is still earning its keep — by making the gap visible, on purpose, rather than discovered later.</p>
+
+        <div class="statement">
+          <span class="statement__mark">"</span>
+          <p class="statement__text">The point isn't to prevent staff-led innovation. It's to make sure what gets built does the work it was meant to do — and that what doesn't get the support to be adopted is at least <em>known not to</em>, rather than discovered later.</p>
+        </div>
+      </div>
+
+      <div class="gate">
+        <span class="gate__meta">End of course</span>
+        <button class="btn btn--ghost" data-go="cover">
+          Back to the start
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // === LESSON NAVIGATION ===
+  const lessons = document.querySelectorAll('.lesson');
+  const navItems = document.querySelectorAll('.lesson-list__item');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  const topbarCurrent = document.getElementById('topbarCurrent');
+  const main = document.querySelector('.main');
+
+  // === MOBILE DRAWER ===
+  const sidebar = document.querySelector('.sidebar');
+  const menuToggle = document.getElementById('menuToggle');
+  const backdrop = document.getElementById('sidebarBackdrop');
+
+  function openDrawer() {
+    sidebar.classList.add('is-open');
+    backdrop.classList.add('is-visible');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    sidebar.classList.remove('is-open');
+    backdrop.classList.remove('is-visible');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  menuToggle.addEventListener('click', () => {
+    if (sidebar.classList.contains('is-open')) closeDrawer();
+    else openDrawer();
+  });
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('is-open')) closeDrawer();
+  });
+
+  // Track which lessons have been visited (for sidebar completion ticks).
+  const visited = new Set(['cover']);
+  const orderedIds = ['cover', 'lesson-1', 'lesson-2', 'lesson-3', 'lesson-4'];
+
+  function goTo(id) {
+    lessons.forEach(l => l.classList.toggle('is-active', l.id === id));
+    visited.add(id);
+
+    navItems.forEach(n => {
+      const nid = n.dataset.lesson;
+      n.classList.toggle('is-active', nid === id);
+      n.classList.toggle('is-complete', visited.has(nid) && nid !== id);
+    });
+
+    const eyebrow = document.getElementById(id)?.dataset.eyebrow || 'Welcome';
+    topbarCurrent.textContent = eyebrow.replace(/^Lesson \d+ — /, '');
+
+    // Progress = furthest lesson reached / total
+    const maxIdx = Math.max(...Array.from(visited).map(v => orderedIds.indexOf(v)));
+    const pct = Math.round((maxIdx / (orderedIds.length - 1)) * 100);
+    progressBar.style.width = pct + '%';
+    progressText.textContent = pct + '%';
+
+    // Scroll main back to top on lesson change.
+    main.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // On mobile, dismiss the drawer after navigating.
+    if (sidebar.classList.contains('is-open')) closeDrawer();
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => goTo(item.dataset.lesson));
+  });
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => goTo(btn.dataset.go));
+  });
+
+  // === TABS ===
+  document.querySelectorAll('.tabs').forEach(tabs => {
+    const buttons = tabs.querySelectorAll('.tabs__btn');
+    const panels = tabs.querySelectorAll('.tabs__panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        panels.forEach(p => {
+          p.classList.toggle('is-active', p.id === 'panel-' + target);
+        });
+      });
+    });
+  });
+
+  // === ACCORDION ===
+  document.querySelectorAll('.accordion__trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.parentElement;
+      const panel = item.querySelector('.accordion__panel');
+      const isOpen = item.classList.contains('is-open');
+      if (isOpen) {
+        panel.style.maxHeight = '0px';
+        item.classList.remove('is-open');
+      } else {
+        item.classList.add('is-open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // === KNOWLEDGE CHECK ===
+  const options = document.querySelectorAll('#checkOptions .check__option');
+  const feedback = document.getElementById('checkFeedback');
+  const feedbackTitle = document.getElementById('checkFeedbackTitle');
+  const feedbackBody = document.getElementById('checkFeedbackBody');
+
+  const correctMsg = "The link-based design is a deliberate adoption-half accommodation. Faculty arrive with established workflows — spreadsheets, Teams channels, OneDrive folders, Canvas content — built over years of practice. A tool that asked them to relocate that content would be competing against habit, not just adding a new step. Accepting URLs reduces the activation cost of trying the tool at all, by meeting faculty where their work already lives.";
+  const wrongMsgs = {
+    a: "Speed is a side effect, not the design rationale. The tool would be faster either way; the link-based choice is specifically about adoption. The deeper question the design answers is: what would make a faculty member with an established workflow actually try this?",
+    c: "Content review isn't on the tool's job list either way — that's instructional design judgment, which Course Mapper explicitly doesn't claim to do (see Lesson 03). The link-based design is about adoption, not about scoping out review work.",
+    d: "Course Mapper isn't designed for offline use, and linked content doesn't become locally available by being linked. The design rationale is about adoption cost: meeting faculty where their content already lives reduces the activation energy of using the tool at all."
+  };
+
+  function handleAnswer(opt) {
+    if (opt.classList.contains('is-disabled')) return;
+    const isCorrect = opt.dataset.correct === 'true';
+    const val = opt.dataset.value;
+
+    opt.classList.add('is-selected');
+    const input = opt.querySelector('input');
+    if (input) input.checked = true;
+
+    options.forEach(o => {
+      o.classList.add('is-disabled');
+      if (o.dataset.correct === 'true') o.classList.add('is-correct');
+    });
+    if (!isCorrect) opt.classList.add('is-wrong');
+
+    feedback.classList.add('is-visible');
+    if (isCorrect) {
+      feedback.classList.add('is-correct');
+      feedbackTitle.textContent = "That's it.";
+      feedbackBody.textContent = correctMsg;
+    } else {
+      feedback.classList.remove('is-correct');
+      feedbackTitle.textContent = 'Not quite.';
+      feedbackBody.textContent = wrongMsgs[val] || 'Review the adoption-half rationale on the previous tab.';
+    }
+  }
+
+  options.forEach(opt => {
+    opt.addEventListener('click', () => handleAnswer(opt));
+    opt.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleAnswer(opt);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
