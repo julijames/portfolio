@@ -32,7 +32,9 @@
   }
   .nav-inner{
     display:flex; align-items:center; justify-content:space-between;
-    padding: 18px 0;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    position: relative;
   }
   .mark{
     font-family: var(--mark-font);
@@ -74,8 +76,60 @@
     .nav-links{ gap:16px; font-size:11px; }
     .nav-links .hide-sm{ display:none; }
   }
+
+  /* hamburger button — hidden by default, shown at narrow widths */
+  .nav-toggle{
+    display: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    width: 40px; height: 40px;
+    padding: 0;
+    margin-left: 12px;
+    align-items: center; justify-content: center;
+  }
+  .nav-toggle__bars{
+    display: block;
+    width: 22px; height: 14px;
+    position: relative;
+  }
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after,
+  .nav-toggle__bars span{
+    content: "";
+    position: absolute; left: 0; right: 0;
+    height: 2px; background: var(--jj-navy);
+    transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  }
+  .nav-toggle__bars::before{ top: 0; }
+  .nav-toggle__bars span{ top: 6px; display: block; }
+  .nav-toggle__bars::after{ bottom: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before{ transform: translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars span{ opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after{ transform: translateY(-6px) rotate(-45deg); }
+
   @media (max-width: 640px){
-    .nav-links{ display:none; }
+    .nav-toggle{ display: inline-flex; }
+    .nav-links{
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      background: var(--jj-paper);
+      border-bottom: 1px solid var(--jj-line);
+      padding: 8px 24px 16px;
+      gap: 0;
+    }
+    .nav-links.is-open{ display: flex; }
+    .nav-links a{
+      padding: 14px 0;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      border-bottom: 1px solid var(--jj-line);
+    }
+    .nav-links a:last-child{ border-bottom: 0; }
+    .nav-links .hide-sm{ display: block; }
+    .nav-links a.active::after{ display: none; }
   }
 
   /* --- section scaffolding --- */
@@ -440,8 +494,19 @@
     display:flex; flex-direction: column;
     min-height: 340px;
     position: relative;
-    transition: transform var(--dur-base) var(--ease-out);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+    color: var(--jj-ink);
+    text-decoration: none;
   }
+  a.game-card{ cursor: pointer; }
+  a.game-card::after{
+    content: "↗";
+    position: absolute; top: 18px; right: 22px;
+    font-family: var(--mark-font); font-size: 18px;
+    color: var(--jj-teal);
+    transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+  }
+  a.game-card:hover::after{ color: var(--jj-coral); transform: translate(2px, -2px); }
   .game-card:hover{ transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--jj-navy); }
   .game-card .meta{
     font-family: var(--mark-font); font-size: 11px;
@@ -496,6 +561,15 @@
     font-family: var(--font-serif); font-style: italic;
     font-size: 17px; color: var(--jj-navy); line-height: 1.55;
   }
+  .more-games-link{
+    color: var(--jj-navy);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--jj-coral);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+  .more-games-link:hover{ color: var(--jj-coral); }
 
   /* --- WRITING --- */
   .writing-head{
@@ -796,16 +870,19 @@
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="mark" style="font-family: Oswald" href="#top">juli<span class="dot">·</span>james</a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="#about" data-nav="about">About</a>
       <a href="#work" data-nav="work">Work</a>
-      <a href="#games" data-nav="games">Games</a>
+      <a href="#games" data-nav="games">Designs</a>
       <a href="#writing" data-nav="writing" class="hide-sm">Writing</a>
       <a href="#experience" data-nav="experience" class="hide-sm">Experience</a>
       <a href="#skills" data-nav="skills" class="hide-sm">Skills</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </div>
     <a class="nav-cv" href="CV.html">CV <span style="font-size:10px;">↗</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span class="nav-toggle__bars"><span></span></span>
+    </button>
   </div>
 </nav>
 
@@ -1009,21 +1086,37 @@
   <div class="wrap">
     <div class="section-label">
       <span class="bar"></span>
-      <span><span class="num">04 ·</span> Games for Learning</span>
+      <span><span class="num">04 ·</span> Designs</span>
     </div>
     <div class="games-head">
-      <h2 class="games-title">Play as a <em>serious</em> design tool — and a decade of peer-reviewed evidence to back it up.</h2>
-      <p class="games-intro">Three flagship projects, plus a back catalogue of serious games built for journalism, advocacy, and public-health contexts.</p>
+      <h2 class="games-title">Learning experiences designed to <em>do the work</em> they were built to do.</h2>
+      <p class="games-intro">Field courses and field guides on instructional-design practice, alongside flagship serious games from prior work in journalism, advocacy, and public health.</p>
     </div>
 
     <div class="games-grid">
-      <article class="game-card">
+      <a class="game-card" href="/course-mapper/">
+        <div class="meta"><span class="pill">Field Course</span><span>2026</span></div>
+        <h3>course mapper:<br/>a retrospective</h3>
+        <div class="sub">Functional prototype + interactive case study</div>
+        <p>An 18-minute field course on a prototype tool for mapping outcomes, modules, activities, and assessments — and the design thinking that shaped it. Built as both the artifact and the retrospective on its own scope choices.</p>
+        <div class="foot">UNT Health Fort Worth · Ed Dev · FY26</div>
+      </a>
+
+      <a class="game-card" href="/two-halves/">
+        <div class="meta"><span class="pill">Field Guide</span><span>2026</span></div>
+        <h3>two halves of<br/>staff-led innovation</h3>
+        <div class="sub">A framework for AI-era staff projects</div>
+        <p>An 8-minute field guide on why the build half of staff-led tool projects keeps getting cheaper, while the adoption half is what decides whether the work lands. Drawn from the Story Builder rebuild.</p>
+        <div class="foot">UNT Health Fort Worth · Ed Dev · FY26</div>
+      </a>
+
+      <a class="game-card" href="/hi-game/">
         <div class="meta"><span class="pill">Serious Game</span><span>2017</span></div>
         <h3>health care<br/>america</h3>
         <div class="sub">Co-designed with Dr. Sara Champlin</div>
         <p>A simulation-based game teaching U.S. health-insurance literacy through an enrollment scenario. Pilot study (N=72) demonstrated measurable knowledge gains on premiums, deductibles, and network logic — published in a peer-reviewed journal.</p>
-        <div class="foot">JMIR Serious Games · Peer-reviewed · 2017</div>
-      </article>
+        <div class="foot">JMIR Serious Games · Peer-reviewed · 2017 · <strong>Play the game ↗</strong></div>
+      </a>
 
       <article class="game-card">
         <div class="meta"><span class="pill">Authoring</span><span>2015 — 17</span></div>
@@ -1033,18 +1126,18 @@
         <div class="foot">Knight Foundation · ETC Press · 2015 — 17</div>
       </article>
 
-      <article class="game-card">
-        <div class="meta"><span class="pill">Research</span><span>2017</span></div>
-        <h3>news<br/>games</h3>
-        <div class="sub">UNT Mayborn · American Journalism</div>
-        <p>Designed and taught a News Games course at UNT Mayborn; published on journalism innovation through game design in <em>American Journalism</em>. Brought the school's first Journalism Hackathon.</p>
-        <div class="foot">Digital Journalism · Course Design · 2017</div>
-      </article>
+      <a class="game-card" href="/va-game/">
+        <div class="meta"><span class="pill">Serious Game</span><span>2013 — 15</span></div>
+        <h3>can you make it<br/>in the VA?</h3>
+        <div class="sub">Cronkite Innovation Lab · News21</div>
+        <p>A serious game on the struggles of post-9/11 veterans navigating the VA benefits system. Published with the Cronkite School's News21 project, used as a model for news-game design, and the demo game showcasing the Story Builder authoring prototype.</p>
+        <div class="foot">News21 · Cronkite School · 2013 — 15 · <strong>Play the game ↗</strong></div>
+      </a>
     </div>
 
     <div class="more-games">
       <div class="lbl">Additional games</div>
-      <div class="list">Hoaxes & Havoc · Can You Make It in the VA? · DOPESTRONG · Gambling with Guns · #MeToo · MacGyvering Advocacy · Rigged or Rigorous?</div>
+      <div class="list">Hoaxes & Havoc · DOPESTRONG · Gambling with Guns · #MeToo · MacGyvering Advocacy · Rigged or Rigorous?</div>
     </div>
   </div>
 </section>
@@ -1409,6 +1502,23 @@ window.addEventListener('message', (e) => {
 try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch(e){}
 
 applyTweaks();
+
+/* ==========================================
+   Mobile nav toggle
+   ========================================== */
+const navToggle = document.getElementById('navToggle');
+const navLinksEl = document.getElementById('nav-links');
+function setNavOpen(open){
+  navToggle?.setAttribute('aria-expanded', String(open));
+  navLinksEl?.classList.toggle('is-open', open);
+}
+navToggle?.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') !== 'true';
+  setNavOpen(open);
+});
+navLinksEl?.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => setNavOpen(false));
+});
 
 /* ==========================================
    Nav scroll-spy
